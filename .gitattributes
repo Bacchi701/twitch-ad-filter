@@ -1,0 +1,31 @@
+# Finales de línea: LF en el repositorio y en la copia de trabajo, para que
+# Windows y el CI en Linux vean exactamente los mismos archivos.
+* text=auto eol=lf
+
+# Código y datos: siempre texto, aunque la autodetección diga otra cosa.
+# (src/worker/payload.js llevó un byte NUL literal, y Git lo habría tratado
+# como binario: sin normalizar finales de línea y sin diffs. Ya no lo lleva,
+# y tests/unit/src-sin-bytes-nul.test.js impide que vuelva.)
+*.js    text eol=lf diff
+*.mjs   text eol=lf diff
+*.cjs   text eol=lf diff
+*.json  text eol=lf
+*.md    text eol=lf
+*.m3u8  text eol=lf
+*.html  text eol=lf
+*.css   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+
+# Binarios: nunca se convierten ni se muestran como texto.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.zip   binary
+*.xpi   binary
+*.crx   binary
+*.woff  binary
+*.woff2 binary

@@ -1,0 +1,54 @@
+# Fixture saneado (analista-red, preparación de la Fase 2). Captura real de Twitch del 2026-10-04, Chrome for Testing 148 headless con perfil
+# temporal, configuración a de eval/raw/20261004-181051-navegador y la extensión heredada (v1.0.0-legacy). Canal ES, TS/H.264, pre-roll stitched en frío.
+# Lo que llegó del cable (Fetch en fase de respuesta), antes de que el worker lo tocara. Saneado por lista blanca: URIs de segmento ficticias y estables
+# en la serie (REDACTED-<origen>-<variante>-tNNNN = misma posición temporal, en pasos de 2 s, en cualquier variante; adNNNN = anuncio), IDs a ceros o
+# REDACTED; secuencias globales (embed empieza en 1000) y ELAPSED/TOTAL-SECS desplazados. Se conservan etiquetas, clases, DATERANGE, duraciones, PDT
+# y títulos de EXTINF. Las líneas que empiezan por "# " no son HLS: quitarlas antes de parsear.
+# Escenario A (sesión ext3/01, 22:16 UTC; con tap): el reproductor se congela en currentTime=2,0 s a los 6,8 s y no se recupera.
+# Lista site 720p60 recibida por el worker del reproductor en t=+14.29 s: 10 segmentos, con anuncio.
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:5
+#EXT-X-MEDIA-SEQUENCE:0
+#EXT-X-TWITCH-ELAPSED-SECS:3624.533
+#EXT-X-TWITCH-TOTAL-SECS:3644.553
+#EXT-X-START:TIME-OFFSET=0.000
+#EXT-X-DATERANGE:ID="playlist-creation-1791152173",CLASS="timestamp",START-DATE="2026-10-04T22:16:13.682Z",END-ON-NEXT=YES,X-SERVER-TIME="1791152173.68"
+#EXT-X-DATERANGE:ID="playlist-session-1791152173",CLASS="twitch-session",START-DATE="2026-10-04T22:16:13.682Z",END-ON-NEXT=YES,X-TV-TWITCH-SESSIONID="0000000000000000000"
+#EXT-X-DATERANGE:ID="stitched-ad-1791152166-30230999985",CLASS="twitch-stitched-ad",START-DATE="2026-10-04T22:16:06.846Z",DURATION=30.231,X-TV-TWITCH-AD-TRACKING-START="https://example.invalid/noop/REDACTED",X-TV-TWITCH-AD-AF-ICR-AD-ID="REDACTED",X-TV-TWITCH-AD-AF-ICR-CREATIVE-ID="000000000000000000",X-TV-TWITCH-AD-AF-ICR-MEDIA-DURATION="30",X-TV-TWITCH-AD-URL="https://example.invalid/x/REDACTED",X-TV-TWITCH-AD-DSA-SS-CONTEXT="REDACTED",X-TV-TWITCH-AD-CLICK-BEACON-ID="REDACTED",X-TV-TWITCH-AD-POD-POSITION="0",X-TV-TWITCH-AD-ROLL-TYPE="PREROLL",X-TV-TWITCH-AD-CREATIVE-ID="000000000000000000",X-TV-TWITCH-AD-DSA-SS-LOCATION="false",X-TV-TWITCH-AD-RADS-TOKEN="REDACTED",X-TV-TWITCH-AD-AD-SESSION-ID="00000000000000000000000000000000",X-TV-TWITCH-AD-LINE-ITEM-ID="REDACTED",X-TV-TWITCH-AD-ADVERIFICATIONS="REDACTED",X-TV-TWITCH-AD-AD-FORMAT="standard_video_ad",X-TV-TWITCH-AD-DSA-VERSION="0",X-TV-TWITCH-AD-LOUDNESS="-25.959600",X-TV-TWITCH-AD-POD-LENGTH="2",X-TV-TWITCH-AD-POD-FILLED-DURATION="60",X-TV-TWITCH-AD-CLICK-TRACKING-URL="https://example.invalid/x/REDACTED"
+#EXT-X-DATERANGE:ID="source-1791152166",CLASS="twitch-stream-source",START-DATE="2026-10-04T22:16:06.846Z",END-ON-NEXT=YES,X-TV-TWITCH-STREAM-SOURCE="Amazon|000000000000000001"
+#EXT-X-DATERANGE:ID="trigger-1791152166",CLASS="twitch-trigger",START-DATE="2026-10-04T22:16:06.846Z",END-ON-NEXT=YES,X-TV-TWITCH-TRIGGER-URL="https://pop00.playlist.ttvnw.net/trigger/REDACTED"
+#EXT-X-DATERANGE:ID="quartile-1791152166-0",CLASS="twitch-ad-quartile",START-DATE="2026-10-04T22:16:06.846Z",DURATION=2.002,X-TV-TWITCH-AD-QUARTILE="0"
+#EXT-X-DISCONTINUITY
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:16:06.846Z
+#EXTINF:2.002,Amazon|000000000000000001
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-site-720p60-ad0000.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:16:08.847Z
+#EXTINF:2.002,Amazon|000000000000000001
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-site-720p60-ad0001.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:16:10.849Z
+#EXTINF:2.002,Amazon|000000000000000001
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-site-720p60-ad0002.ts
+#EXT-X-DATERANGE:ID="quartile-1791152172-1",CLASS="twitch-ad-quartile",START-DATE="2026-10-04T22:16:12.851Z",DURATION=2.002,X-TV-TWITCH-AD-QUARTILE="1"
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:16:12.851Z
+#EXTINF:2.002,Amazon|000000000000000001
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-site-720p60-ad0003.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:16:14.853Z
+#EXTINF:2.002,Amazon|000000000000000001
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-site-720p60-ad0004.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:16:16.855Z
+#EXTINF:2.002,Amazon|000000000000000001
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-site-720p60-ad0005.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:16:18.857Z
+#EXTINF:2.002,Amazon|000000000000000001
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-site-720p60-ad0006.ts
+#EXT-X-DATERANGE:ID="quartile-1791152180-2",CLASS="twitch-ad-quartile",START-DATE="2026-10-04T22:16:20.859Z",DURATION=2.002,X-TV-TWITCH-AD-QUARTILE="2"
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:16:20.859Z
+#EXTINF:2.002,Amazon|000000000000000001
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-site-720p60-ad0007.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:16:22.861Z
+#EXTINF:2.002,Amazon|000000000000000001
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-site-720p60-ad0008.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:16:24.863Z
+#EXTINF:2.002,Amazon|000000000000000001
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-site-720p60-ad0009.ts

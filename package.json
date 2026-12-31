@@ -1,0 +1,48 @@
+{
+  "name": "twitch-hls-adfilter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Extensión MV3 que elimina anuncios de los directos de Twitch mediante interceptación y empalme de listas HLS.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "npm run build:chrome && npm run build:firefox",
+    "build:chrome": "rollup -c",
+    "build:firefox": "cross-env TARGET=firefox rollup -c",
+    "build:debug": "cross-env DEBUG=1 rollup -c",
+    "build:e2e": "cross-env E2E=1 rollup -c",
+    "beta": "cross-env BETA=1 rollup -c && cross-env BETA=1 TARGET=firefox rollup -c && node scripts/beta.mjs",
+    "prepare": "node scripts/install-hooks.mjs",
+    "package": "node scripts/package.mjs",
+    "clean": "node -e \"import('node:fs').then(fs=>{fs.rmSync('dist',{recursive:true,force:true});fs.rmSync('build',{recursive:true,force:true});fs.rmSync('reports',{recursive:true,force:true})})\"",
+    "lint": "eslint src tests scripts eval/evaluator",
+    "test": "npm run test:unit && npm run test:security",
+    "test:unit": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --selectProjects unit --coverage --coverageReporters=text-summary",
+    "test:e2e": "npm run build:e2e && cross-env NODE_OPTIONS=--experimental-vm-modules jest --selectProjects e2e --runInBand",
+    "test:security": "node tests/security/audit.mjs",
+    "test:perf": "npm run build:e2e && node tests/perf/profile.mjs",
+    "test:all": "npm run lint && npm run test:unit && npm run test:security && npm run test:e2e && npm run test:perf",
+    "mock-server": "node tests/e2e/mock-twitch-server.mjs",
+    "chrome:stable": "puppeteer browsers install chrome@stable",
+    "live-check": "npm run build:chrome && node scripts/live-check.mjs",
+    "live-check:debug": "cross-env DEBUG=1 rollup -c && node scripts/live-check.mjs --build debug",
+    "live-report": "node scripts/aggregate-live.mjs",
+    "force-ad": "cross-env DEBUG=1 rollup -c && node scripts/force-ad-check.mjs",
+    "probe-types": "node scripts/probe-playertypes.mjs",
+    "secrets": "node scripts/secret-scan.mjs --all"
+  },
+  "devDependencies": {
+    "@puppeteer/browsers": "^3.2.4",
+    "@rollup/plugin-replace": "^6.0.2",
+    "@rollup/plugin-terser": "^1.0.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.18.0",
+    "globals": "^15.14.0",
+    "jest": "^30.5.2",
+    "jest-environment-node": "^30.5.2",
+    "puppeteer": "^25.13.0",
+    "rollup": "^4.30.1"
+  }
+}

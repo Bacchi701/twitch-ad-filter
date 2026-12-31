@@ -1,0 +1,8 @@
+#!/bin/sh
+# Hook commit-msg: bloquea el commit si el mensaje contiene datos sensibles
+# (una URL firmada pegada, un token, una IP…). Misma lógica que el pre-commit.
+command -v node >/dev/null 2>&1 || {
+  echo "commit-msg: no se encontró Node.js; no se puede revisar el mensaje." >&2
+  exit 1
+}
+exec node scripts/secret-scan.mjs --message "$1"

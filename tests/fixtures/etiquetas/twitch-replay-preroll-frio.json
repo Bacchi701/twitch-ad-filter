@@ -1,0 +1,1370 @@
+{
+ "esquema": 1,
+ "descripcion": "Etiquetas de verdad por entrada (segmentos y PREFETCH) de las listas HLS de tests/fixtures/. Datos, no código: campos, método y casos dudosos en LEEME.md.",
+ "carpeta": "twitch-replay-preroll-frio",
+ "listas": {
+  "b-embed-360p30-00.m3u8": {
+   "tipo": "medios",
+   "huella": "92229193efc7d4398e616658980e3681baf817dc442a27cf159916855e76e0f3",
+   "fuente": "embed",
+   "variante": "360p30",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 1000,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":169","dice":"embed: 499 listas, 0 con anuncio (captura del navegador)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos live, MEDIA-SEQUENCE 1000»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0000.ts","seq":1000,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0001.ts","seq":1001,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0002.ts","seq":1002,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0003.ts","seq":1003,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0004.ts","seq":1004,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0005.ts","seq":1005,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0006.ts","seq":1006,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0007.ts","seq":1007,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0008.ts","seq":1008,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0009.ts","seq":1009,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0010.ts","seq":1010,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0011.ts","seq":1011,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0012.ts","seq":1012,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0013.ts","seq":1013,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-prefetch-0000.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-prefetch-0001.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","crudo":"C"}}
+   ]
+  },
+  "b-embed-720p60-00.m3u8": {
+   "tipo": "medios",
+   "huella": "51cbc7b0d43b847bfb437b222feca0ebc17ffa30f853d5680e12d6c9f6893d8c",
+   "fuente": "embed",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 1001,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":169","dice":"embed: 499 listas, 0 con anuncio (captura del navegador)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos live, MEDIA-SEQUENCE 1001»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0001.ts","seq":1001,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0002.ts","seq":1002,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0003.ts","seq":1003,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0004.ts","seq":1004,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0005.ts","seq":1005,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0006.ts","seq":1006,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0007.ts","seq":1007,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0008.ts","seq":1008,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0009.ts","seq":1009,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0010.ts","seq":1010,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0011.ts","seq":1011,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0012.ts","seq":1012,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0013.ts","seq":1013,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0014.ts","seq":1014,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0015.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0016.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}}
+   ]
+  },
+  "b-embed-720p60-01.m3u8": {
+   "tipo": "medios",
+   "huella": "525c903f1eb960175c6090aa12aadd076818f4d804e7291973789d1b18480f8e",
+   "fuente": "embed",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 1002,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":169","dice":"embed: 499 listas, 0 con anuncio (captura del navegador)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos live, MEDIA-SEQUENCE 1002»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0002.ts","seq":1002,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0003.ts","seq":1003,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0004.ts","seq":1004,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0005.ts","seq":1005,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0006.ts","seq":1006,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0007.ts","seq":1007,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0008.ts","seq":1008,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0009.ts","seq":1009,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0010.ts","seq":1010,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0011.ts","seq":1011,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0012.ts","seq":1012,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0013.ts","seq":1013,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0014.ts","seq":1014,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0015.ts","seq":1015,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0016.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0017.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}}
+   ]
+  },
+  "b-master-embed.m3u8": {
+   "tipo": "maestra",
+   "huella": "5cf84b8112f5146aecd2d45241edaaa653bd51c7520959e2eca28fa96bd1ceec",
+   "fuente": "embed",
+   "variantes": ["audio_only","1080p60","720p60","480p30","360p30","160p30"],
+   "recuento": {"entradas":0,"segmentos":0,"prefetch":0,"anuncio":0,"contenido":0,"dudosas":0},
+   "notas": ["Lista maestra: no tiene segmentos ni PREFETCH, así que no hay nada que etiquetar."],
+   "entradas": []
+  },
+  "b-master-site.m3u8": {
+   "tipo": "maestra",
+   "huella": "a0037c1b654ec84c2fabb9d06ca332248079735d0b910259329103f0c830234e",
+   "fuente": "site",
+   "variantes": ["1080p60","720p60","480p30","360p30","160p30"],
+   "recuento": {"entradas":0,"segmentos":0,"prefetch":0,"anuncio":0,"contenido":0,"dudosas":0},
+   "notas": ["Lista maestra: no tiene segmentos ni PREFETCH, así que no hay nada que etiquetar."],
+   "entradas": []
+  },
+  "b-site-360p30-00.m3u8": {
+   "tipo": "medios",
+   "huella": "5be2e492eba27c0e59d1eb683554c6211e515e240dda175daf6107cca9621a55",
+   "fuente": "site",
+   "variante": "360p30",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":3,"segmentos":3,"prefetch":0,"anuncio":3,"contenido":0,"dudosas":0,"resuelto":{"anuncio":3,"contenido":0,"segmentosDeAnuncio":3,"prefetchDeAnuncio":0}},
+   "forma": "A×3",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 2,
+     "segmentos": 3,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:02:22.846Z",
+     "fin": "2026-10-04T22:02:28.851Z",
+     "duracionS": 6.006,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:02:22.846Z","fin":"2026-10-04T22:02:53.078Z","duracionS":30.232,"desde":0,"hasta":2,"segmentos":3,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«3 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "b-site-360p30-01.m3u8": {
+   "tipo": "medios",
+   "huella": "3105322c109112903a05de0cd9698111c29e37fea46d6adebc1b9cbade12634b",
+   "fuente": "site",
+   "variante": "360p30",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":4,"segmentos":4,"prefetch":0,"anuncio":4,"contenido":0,"dudosas":0,"resuelto":{"anuncio":4,"contenido":0,"segmentosDeAnuncio":4,"prefetchDeAnuncio":0}},
+   "forma": "A×4",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 3,
+     "segmentos": 4,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:02:22.846Z",
+     "fin": "2026-10-04T22:02:30.853Z",
+     "duracionS": 8.008,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:02:22.846Z","fin":"2026-10-04T22:02:53.078Z","duracionS":30.232,"desde":0,"hasta":3,"segmentos":4,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«4 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A"}}
+   ]
+  },
+  "b-site-720p60-00.m3u8": {
+   "tipo": "medios",
+   "huella": "aa3301627494e3204662bb3ce6bbd46a0d724867d19554f494dd50b5b20118d1",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":4,"segmentos":4,"prefetch":0,"anuncio":4,"contenido":0,"dudosas":0,"resuelto":{"anuncio":4,"contenido":0,"segmentosDeAnuncio":4,"prefetchDeAnuncio":0}},
+   "forma": "A×4",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 3,
+     "segmentos": 4,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:02:22.846Z",
+     "fin": "2026-10-04T22:02:30.853Z",
+     "duracionS": 8.008,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:02:22.846Z","fin":"2026-10-04T22:02:53.078Z","duracionS":30.232,"desde":0,"hasta":3,"segmentos":4,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«4 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "b-site-720p60-01.m3u8": {
+   "tipo": "medios",
+   "huella": "a06b3f07525fed45f8959fc0a6369e783d6c0f960ccb62d7fdc333bf14066b82",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":4,"segmentos":4,"prefetch":0,"anuncio":4,"contenido":0,"dudosas":0,"resuelto":{"anuncio":4,"contenido":0,"segmentosDeAnuncio":4,"prefetchDeAnuncio":0}},
+   "forma": "A×4",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 3,
+     "segmentos": 4,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:02:22.846Z",
+     "fin": "2026-10-04T22:02:30.853Z",
+     "duracionS": 8.008,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:02:22.846Z","fin":"2026-10-04T22:02:53.078Z","duracionS":30.232,"desde":0,"hasta":3,"segmentos":4,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«4 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "b-site-720p60-02.m3u8": {
+   "tipo": "medios",
+   "huella": "dfaac1088a882bc7aa2a97a8c50e07ffc4c73f89efb9ab88672955df237aa19e",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":4,"segmentos":4,"prefetch":0,"anuncio":4,"contenido":0,"dudosas":0,"resuelto":{"anuncio":4,"contenido":0,"segmentosDeAnuncio":4,"prefetchDeAnuncio":0}},
+   "forma": "A×4",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 3,
+     "segmentos": 4,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:02:22.846Z",
+     "fin": "2026-10-04T22:02:30.853Z",
+     "duracionS": 8.008,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:02:22.846Z","fin":"2026-10-04T22:02:53.078Z","duracionS":30.232,"desde":0,"hasta":3,"segmentos":4,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«4 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "b-site-720p60-03.m3u8": {
+   "tipo": "medios",
+   "huella": "848b28763167f5ab152bdb229b999d4e2392dfd0e95e80151a601dd277585c89",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":5,"segmentos":5,"prefetch":0,"anuncio":5,"contenido":0,"dudosas":0,"resuelto":{"anuncio":5,"contenido":0,"segmentosDeAnuncio":5,"prefetchDeAnuncio":0}},
+   "forma": "A×5",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 4,
+     "segmentos": 5,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:02:22.846Z",
+     "fin": "2026-10-04T22:02:32.855Z",
+     "duracionS": 10.01,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:02:22.846Z","fin":"2026-10-04T22:02:53.078Z","duracionS":30.232,"desde":0,"hasta":4,"segmentos":5,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«5 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "b-site-720p60-04.m3u8": {
+   "tipo": "medios",
+   "huella": "13308f76e2694f0db5d544026092e060571b9ea759246fed9f054a000b4e35cd",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":5,"segmentos":5,"prefetch":0,"anuncio":5,"contenido":0,"dudosas":0,"resuelto":{"anuncio":5,"contenido":0,"segmentosDeAnuncio":5,"prefetchDeAnuncio":0}},
+   "forma": "A×5",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 4,
+     "segmentos": 5,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:02:22.846Z",
+     "fin": "2026-10-04T22:02:32.855Z",
+     "duracionS": 10.01,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:02:22.846Z","fin":"2026-10-04T22:02:53.078Z","duracionS":30.232,"desde":0,"hasta":4,"segmentos":5,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«5 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "b-site-720p60-05.m3u8": {
+   "tipo": "medios",
+   "huella": "225926488f160def5bcba7ddf162db12b1bbd4f5548ef9c8796dd3c1645ffff9",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":5,"segmentos":5,"prefetch":0,"anuncio":5,"contenido":0,"dudosas":0,"resuelto":{"anuncio":5,"contenido":0,"segmentosDeAnuncio":5,"prefetchDeAnuncio":0}},
+   "forma": "A×5",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 4,
+     "segmentos": 5,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:02:22.846Z",
+     "fin": "2026-10-04T22:02:32.855Z",
+     "duracionS": 10.01,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:02:22.846Z","fin":"2026-10-04T22:02:53.078Z","duracionS":30.232,"desde":0,"hasta":4,"segmentos":5,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«5 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "b-site-720p60-06.m3u8": {
+   "tipo": "medios",
+   "huella": "d7e58ee9c953242bd727e403cddb2d770315da149fa4bb0bc3972ff7d4ceedcc",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":5,"segmentos":5,"prefetch":0,"anuncio":5,"contenido":0,"dudosas":0,"resuelto":{"anuncio":5,"contenido":0,"segmentosDeAnuncio":5,"prefetchDeAnuncio":0}},
+   "forma": "A×5",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 4,
+     "segmentos": 5,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:02:22.846Z",
+     "fin": "2026-10-04T22:02:32.855Z",
+     "duracionS": 10.01,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:02:22.846Z","fin":"2026-10-04T22:02:53.078Z","duracionS":30.232,"desde":0,"hasta":4,"segmentos":5,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«5 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "embed-360p30-00.m3u8": {
+   "tipo": "medios",
+   "huella": "1bb3835b206062db59d75deed101833fc6b3d6307cf0bd53059d934314c67206",
+   "fuente": "embed",
+   "variante": "360p30",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 1000,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":169","dice":"embed: 499 listas, 0 con anuncio (captura del navegador)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos live, MEDIA-SEQUENCE 1000»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0000.ts","seq":1000,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0001.ts","seq":1001,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0002.ts","seq":1002,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0003.ts","seq":1003,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0004.ts","seq":1004,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0005.ts","seq":1005,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0006.ts","seq":1006,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0007.ts","seq":1007,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0008.ts","seq":1008,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0009.ts","seq":1009,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0010.ts","seq":1010,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0011.ts","seq":1011,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0012.ts","seq":1012,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-embed-360p30-t0013.ts","seq":1013,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-prefetch-0000.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-prefetch-0001.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","crudo":"C"}}
+   ]
+  },
+  "embed-720p60-00.m3u8": {
+   "tipo": "medios",
+   "huella": "101fa93616ca20ab43609e8429e056f05786838867587466c1e980dbfb35fbee",
+   "fuente": "embed",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 1000,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":169","dice":"embed: 499 listas, 0 con anuncio (captura del navegador)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos live, MEDIA-SEQUENCE 1000»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0000.ts","seq":1000,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0001.ts","seq":1001,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0002.ts","seq":1002,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0003.ts","seq":1003,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0004.ts","seq":1004,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0005.ts","seq":1005,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0006.ts","seq":1006,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0007.ts","seq":1007,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0008.ts","seq":1008,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0009.ts","seq":1009,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0010.ts","seq":1010,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0011.ts","seq":1011,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0012.ts","seq":1012,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0013.ts","seq":1013,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0014.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0015.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}}
+   ]
+  },
+  "embed-720p60-01.m3u8": {
+   "tipo": "medios",
+   "huella": "31129295ce0ae483219f76f44849535d49c45c16e6e3790adb1661028308da31",
+   "fuente": "embed",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 1001,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":169","dice":"embed: 499 listas, 0 con anuncio (captura del navegador)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos live, MEDIA-SEQUENCE 1001»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0001.ts","seq":1001,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0002.ts","seq":1002,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0003.ts","seq":1003,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0004.ts","seq":1004,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0005.ts","seq":1005,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0006.ts","seq":1006,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0007.ts","seq":1007,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0008.ts","seq":1008,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0009.ts","seq":1009,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0010.ts","seq":1010,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0011.ts","seq":1011,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0012.ts","seq":1012,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0013.ts","seq":1013,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0014.ts","seq":1014,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0015.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0016.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}}
+   ]
+  },
+  "embed-720p60-02.m3u8": {
+   "tipo": "medios",
+   "huella": "bd5e88d25d7d9b8ac44edd326a6301ab0d94105db8523119473540431a9f5e0a",
+   "fuente": "embed",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 1002,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":169","dice":"embed: 499 listas, 0 con anuncio (captura del navegador)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos live, MEDIA-SEQUENCE 1002»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0002.ts","seq":1002,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0003.ts","seq":1003,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0004.ts","seq":1004,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0005.ts","seq":1005,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0006.ts","seq":1006,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0007.ts","seq":1007,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0008.ts","seq":1008,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0009.ts","seq":1009,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0010.ts","seq":1010,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0011.ts","seq":1011,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0012.ts","seq":1012,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0013.ts","seq":1013,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0014.ts","seq":1014,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0015.ts","seq":1015,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0016.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0017.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}}
+   ]
+  },
+  "embed-720p60-03.m3u8": {
+   "tipo": "medios",
+   "huella": "5e84149c23b3115da9f5d3791ac50ec0474fc6b4974a40abde0341e466e57b62",
+   "fuente": "embed",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 1003,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":169","dice":"embed: 499 listas, 0 con anuncio (captura del navegador)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos live, MEDIA-SEQUENCE 1003»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0003.ts","seq":1003,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0004.ts","seq":1004,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0005.ts","seq":1005,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0006.ts","seq":1006,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0007.ts","seq":1007,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0008.ts","seq":1008,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0009.ts","seq":1009,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0010.ts","seq":1010,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0011.ts","seq":1011,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0012.ts","seq":1012,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0013.ts","seq":1013,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0014.ts","seq":1014,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0015.ts","seq":1015,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0016.ts","seq":1016,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0017.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0018.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}}
+   ]
+  },
+  "embed-720p60-04.m3u8": {
+   "tipo": "medios",
+   "huella": "aa95db2791df715e381e078ec18b8d9912b92da743671db95161a7fdd5ec1925",
+   "fuente": "embed",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 1004,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":169","dice":"embed: 499 listas, 0 con anuncio (captura del navegador)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos live, MEDIA-SEQUENCE 1004»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0004.ts","seq":1004,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0005.ts","seq":1005,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0006.ts","seq":1006,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0007.ts","seq":1007,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0008.ts","seq":1008,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0009.ts","seq":1009,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0010.ts","seq":1010,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0011.ts","seq":1011,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0012.ts","seq":1012,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0013.ts","seq":1013,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0014.ts","seq":1014,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0015.ts","seq":1015,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0016.ts","seq":1016,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0017.ts","seq":1017,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0018.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0019.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}}
+   ]
+  },
+  "embed-720p60-05.m3u8": {
+   "tipo": "medios",
+   "huella": "6e271d32eeee223c057a69603b8283f0b56425fcdc293a001f7444333100fd9f",
+   "fuente": "embed",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 1005,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":169","dice":"embed: 499 listas, 0 con anuncio (captura del navegador)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos live, MEDIA-SEQUENCE 1005»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0005.ts","seq":1005,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0006.ts","seq":1006,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0007.ts","seq":1007,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0008.ts","seq":1008,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0009.ts","seq":1009,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0010.ts","seq":1010,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0011.ts","seq":1011,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0012.ts","seq":1012,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0013.ts","seq":1013,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0014.ts","seq":1014,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0015.ts","seq":1015,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0016.ts","seq":1016,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0017.ts","seq":1017,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0018.ts","seq":1018,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0019.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","uri":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0020.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}}
+   ]
+  },
+  "embed-720p60-06.m3u8": {
+   "tipo": "medios",
+   "huella": "77e8d013aac6cf97bd01379b8723a6441f548bc2e1deef7c16baf205bdf16894",
+   "fuente": "embed",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 1006,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":169","dice":"embed: 499 listas, 0 con anuncio (captura del navegador)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos live, MEDIA-SEQUENCE 1006»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0006.ts","seq":1006,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0007.ts","seq":1007,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0008.ts","seq":1008,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0009.ts","seq":1009,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0010.ts","seq":1010,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0011.ts","seq":1011,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0012.ts","seq":1012,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0013.ts","seq":1013,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0014.ts","seq":1014,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0015.ts","seq":1015,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0016.ts","seq":1016,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0017.ts","seq":1017,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0018.ts","seq":1018,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-embed-720p60-t0019.ts","seq":1019,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0020.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-embed-720p60-t0021.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","uri":"C","crudo":"C"}}
+   ]
+  },
+  "master-embed.m3u8": {
+   "tipo": "maestra",
+   "huella": "65258a4599dd8d139332e9062960bd7b9a356dfd8c7e7bebc5644d4f5e62cca3",
+   "fuente": "embed",
+   "variantes": ["1080p60","720p60","480p30","360p30","160p30","audio_only"],
+   "recuento": {"entradas":0,"segmentos":0,"prefetch":0,"anuncio":0,"contenido":0,"dudosas":0},
+   "notas": ["Lista maestra: no tiene segmentos ni PREFETCH, así que no hay nada que etiquetar."],
+   "entradas": []
+  },
+  "master-site.m3u8": {
+   "tipo": "maestra",
+   "huella": "0029c5e09924b2896355abb20eadc9026767e6705f243c159b99065a8bb78a25",
+   "fuente": "site",
+   "variantes": ["720p60","480p30","360p30","160p30","1080p60"],
+   "recuento": {"entradas":0,"segmentos":0,"prefetch":0,"anuncio":0,"contenido":0,"dudosas":0},
+   "notas": ["Lista maestra: no tiene segmentos ni PREFETCH, así que no hay nada que etiquetar."],
+   "entradas": []
+  },
+  "site-360p30-00.m3u8": {
+   "tipo": "medios",
+   "huella": "2a403a57dc40980b02b978c25628813ab05093c2a7c173b7cb94d4ae79aee228",
+   "fuente": "site",
+   "variante": "360p30",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":3,"segmentos":3,"prefetch":0,"anuncio":3,"contenido":0,"dudosas":0,"resuelto":{"anuncio":3,"contenido":0,"segmentosDeAnuncio":3,"prefetchDeAnuncio":0}},
+   "forma": "A×3",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 2,
+     "segmentos": 3,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:16:06.846Z",
+     "fin": "2026-10-04T22:16:12.851Z",
+     "duracionS": 6.006,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:16:06.846Z","fin":"2026-10-04T22:16:37.077Z","duracionS":30.231,"desde":0,"hasta":2,"segmentos":3,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«3 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "site-360p30-01.m3u8": {
+   "tipo": "medios",
+   "huella": "2e93d361517650aee3cd9224c921c51e0e1af5f6fadd8ec0d984d4f5af3c1ae7",
+   "fuente": "site",
+   "variante": "360p30",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":5,"segmentos":5,"prefetch":0,"anuncio":5,"contenido":0,"dudosas":0,"resuelto":{"anuncio":5,"contenido":0,"segmentosDeAnuncio":5,"prefetchDeAnuncio":0}},
+   "forma": "A×5",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 4,
+     "segmentos": 5,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:16:06.846Z",
+     "fin": "2026-10-04T22:16:16.855Z",
+     "duracionS": 10.01,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:16:06.846Z","fin":"2026-10-04T22:16:37.077Z","duracionS":30.231,"desde":0,"hasta":4,"segmentos":5,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«5 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-360p30-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A"}}
+   ]
+  },
+  "site-720p60-00.m3u8": {
+   "tipo": "medios",
+   "huella": "313b7d78f4caaaedaf2fc1448595bb285d0a1d44a5c5b23adb1f6b0a3fc3e99c",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":5,"segmentos":5,"prefetch":0,"anuncio":5,"contenido":0,"dudosas":0,"resuelto":{"anuncio":5,"contenido":0,"segmentosDeAnuncio":5,"prefetchDeAnuncio":0}},
+   "forma": "A×5",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 4,
+     "segmentos": 5,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:16:06.846Z",
+     "fin": "2026-10-04T22:16:16.855Z",
+     "duracionS": 10.01,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:16:06.846Z","fin":"2026-10-04T22:16:37.077Z","duracionS":30.231,"desde":0,"hasta":4,"segmentos":5,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«5 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "site-720p60-01.m3u8": {
+   "tipo": "medios",
+   "huella": "eeabbbb3cd203731e852b8e1adb2085df234d14e97e5a799fa494df332d6f57a",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":5,"segmentos":5,"prefetch":0,"anuncio":5,"contenido":0,"dudosas":0,"resuelto":{"anuncio":5,"contenido":0,"segmentosDeAnuncio":5,"prefetchDeAnuncio":0}},
+   "forma": "A×5",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 4,
+     "segmentos": 5,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:16:06.846Z",
+     "fin": "2026-10-04T22:16:16.855Z",
+     "duracionS": 10.01,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:16:06.846Z","fin":"2026-10-04T22:16:37.077Z","duracionS":30.231,"desde":0,"hasta":4,"segmentos":5,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«5 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "site-720p60-02.m3u8": {
+   "tipo": "medios",
+   "huella": "a495db032ac46afc4abe7c01cedb5bd5c911ccb48eb2a83f4d327c1f51540491",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":6,"segmentos":6,"prefetch":0,"anuncio":6,"contenido":0,"dudosas":0,"resuelto":{"anuncio":6,"contenido":0,"segmentosDeAnuncio":6,"prefetchDeAnuncio":0}},
+   "forma": "A×6",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 5,
+     "segmentos": 6,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:16:06.846Z",
+     "fin": "2026-10-04T22:16:18.857Z",
+     "duracionS": 12.012,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:16:06.846Z","fin":"2026-10-04T22:16:37.077Z","duracionS":30.231,"desde":0,"hasta":5,"segmentos":6,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«6 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0005.ts","seq":5,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "site-720p60-03.m3u8": {
+   "tipo": "medios",
+   "huella": "de953a0db9d8334a9cf4492b947402abf12d514c084c455f0a8f367f1017448b",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":7,"segmentos":7,"prefetch":0,"anuncio":7,"contenido":0,"dudosas":0,"resuelto":{"anuncio":7,"contenido":0,"segmentosDeAnuncio":7,"prefetchDeAnuncio":0}},
+   "forma": "A×7",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 6,
+     "segmentos": 7,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:16:06.846Z",
+     "fin": "2026-10-04T22:16:20.859Z",
+     "duracionS": 14.014,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:16:06.846Z","fin":"2026-10-04T22:16:37.077Z","duracionS":30.231,"desde":0,"hasta":6,"segmentos":7,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«7 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0005.ts","seq":5,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0006.ts","seq":6,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "site-720p60-04.m3u8": {
+   "tipo": "medios",
+   "huella": "28a9536dd40c377e4c079e543d08e26eb0f868bce0c65e1698573e29c6287075",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":8,"segmentos":8,"prefetch":0,"anuncio":8,"contenido":0,"dudosas":0,"resuelto":{"anuncio":8,"contenido":0,"segmentosDeAnuncio":8,"prefetchDeAnuncio":0}},
+   "forma": "A×8",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 7,
+     "segmentos": 8,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:16:06.846Z",
+     "fin": "2026-10-04T22:16:22.861Z",
+     "duracionS": 16.016,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:16:06.846Z","fin":"2026-10-04T22:16:37.077Z","duracionS":30.231,"desde":0,"hasta":7,"segmentos":8,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«8 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0005.ts","seq":5,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0006.ts","seq":6,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0007.ts","seq":7,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "site-720p60-05.m3u8": {
+   "tipo": "medios",
+   "huella": "8f81901e979352d78b719cd624eb0b9ad0847a001205ab391f41690145c53ad6",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":9,"segmentos":9,"prefetch":0,"anuncio":9,"contenido":0,"dudosas":0,"resuelto":{"anuncio":9,"contenido":0,"segmentosDeAnuncio":9,"prefetchDeAnuncio":0}},
+   "forma": "A×9",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 8,
+     "segmentos": 9,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:16:06.846Z",
+     "fin": "2026-10-04T22:16:24.863Z",
+     "duracionS": 18.018,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:16:06.846Z","fin":"2026-10-04T22:16:37.077Z","duracionS":30.231,"desde":0,"hasta":8,"segmentos":9,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«9 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0005.ts","seq":5,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0006.ts","seq":6,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0007.ts","seq":7,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0008.ts","seq":8,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "site-720p60-06.m3u8": {
+   "tipo": "medios",
+   "huella": "fb138a4541bf6cdd49ec124eae736368ce2a7f31746992d370c02ce2eafd51b9",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":10,"segmentos":10,"prefetch":0,"anuncio":10,"contenido":0,"dudosas":0,"resuelto":{"anuncio":10,"contenido":0,"segmentosDeAnuncio":10,"prefetchDeAnuncio":0}},
+   "forma": "A×10",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 9,
+     "segmentos": 10,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:16:06.846Z",
+     "fin": "2026-10-04T22:16:26.865Z",
+     "duracionS": 20.02,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:16:06.846Z","fin":"2026-10-04T22:16:37.077Z","duracionS":30.231,"desde":0,"hasta":9,"segmentos":10,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«10 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0005.ts","seq":5,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0006.ts","seq":6,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0007.ts","seq":7,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0008.ts","seq":8,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0009.ts","seq":9,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  },
+  "site-720p60-07.m3u8": {
+   "tipo": "medios",
+   "huella": "cd313d984994e2bc42286a538df8fcb18894b23d101c9aaac6c7fcb7c4426260",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "nombre de archivo",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":11,"segmentos":11,"prefetch":0,"anuncio":11,"contenido":0,"dudosas":0,"resuelto":{"anuncio":11,"contenido":0,"segmentosDeAnuncio":11,"prefetchDeAnuncio":0}},
+   "forma": "A×11",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 10,
+     "segmentos": 11,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:16:06.846Z",
+     "fin": "2026-10-04T22:16:28.867Z",
+     "duracionS": 22.022,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:16:06.846Z","fin":"2026-10-04T22:16:37.077Z","duracionS":30.231,"desde":0,"hasta":10,"segmentos":11,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":":75","dice":"nombres ficticios: tNNNN para el directo y adNNNN para el anuncio","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«11 segmentos, con anuncio»","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0000.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0001.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0002.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0003.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0004.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0005.ts","seq":5,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0006.ts","seq":6,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0007.ts","seq":7,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0008.ts","seq":8,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0009.ts","seq":9,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-site-720p60-ad0010.ts","seq":10,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","uri":"A","crudo":"A"}}
+   ]
+  }
+ }
+}

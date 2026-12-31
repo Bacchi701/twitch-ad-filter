@@ -1,0 +1,13 @@
+#!/bin/sh
+# Hook de pre-commit: bloquea el commit si los archivos preparados contienen
+# datos sensibles (JWT, sig=, token=, play_session_id, IPs, Authorization…).
+# La lógica vive en Node (scripts/secret-scan.mjs y secret-scan-lib.mjs) para que
+# se comporte igual en Windows (Git for Windows trae sh), Linux y macOS. Se activa
+# con: git config core.hooksPath .githooks (y el archivo debe ser ejecutable,
+# modo 100755 en git, o Linux y macOS lo ignorarán).
+# Si Node no está disponible, el commit se bloquea (fallo cerrado).
+command -v node >/dev/null 2>&1 || {
+  echo "pre-commit: no se encontró Node.js; no se puede revisar el commit." >&2
+  exit 1
+}
+exec node scripts/secret-scan.mjs --staged

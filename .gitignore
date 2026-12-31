@@ -1,0 +1,54 @@
+# Dependencias y salidas de build (ancladas a la raíz: una carpeta src/**/build/
+# sería código)
+node_modules/
+/dist/
+/build/
+/coverage/
+
+# Copia congelada del build heredado (etiqueta v1.0.0-legacy) que se carga en
+# el Chrome de diario mientras se desarrolla: ningún comando del proyecto escribe aquí.
+/estable/
+
+# Beta para probar en el navegador (npm run beta la reescribe; nada más).
+/beta/
+
+# Informes que generan los scripts y las pruebas (pueden llevar URLs firmadas o
+# IDs de sesión). Ojo: este patrón ignora CUALQUIER carpeta llamada "reports".
+reports/
+
+# Evaluador: las capturas crudas y todo resultado con datos sensibles se quedan
+# en local. Solo se versionan resultados y fixtures saneados.
+eval/raw/
+eval/**/*.raw.*
+eval/**/*.sensitive.*
+*.har
+
+# Secretos y configuración local («Empaquetar extensión» de Chrome genera una
+# clave privada .pem junto al .crx)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crx
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# Navegador de pruebas: perfiles temporales, cachés y artefactos
+.chrome-profile*/
+.browser-profile*/
+chrome-profile*/
+puppeteer-profile*/
+.puppeteer-cache/
+.cache/
+*.heapsnapshot
+*.cpuprofile
+*.trace.json
+
+# Registros y archivos del sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini

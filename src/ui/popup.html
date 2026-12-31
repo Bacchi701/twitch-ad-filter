@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Twitch HLS Ad Filter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Twitch HLS Ad Filter</h1>
+      <span id="status" class="pill" data-state="idle">—</span>
+    </header>
+
+    <label class="row toggle">
+      <input type="checkbox" id="enabled" />
+      <span>Filtrado activo</span>
+    </label>
+
+    <label class="row toggle">
+      <input type="checkbox" id="blockTelemetry" />
+      <span>Bloquear telemetría (opcional)</span>
+    </label>
+
+    <dl class="stats">
+      <div><dt>Anuncios interceptados</dt><dd id="adsBlocked">0</dd></div>
+      <div><dt>Segmentos sustituidos</dt><dd id="segmentsReplaced">0</dd></div>
+      <div><dt>Segmentos recortados</dt><dd id="segmentsRemoved">0</dd></div>
+      <div><dt>Aciertos de señal limpia</dt><dd id="backupHits">0</dd></div>
+      <div><dt>Anuncios no filtrados</dt><dd id="failOpen">0</dd></div>
+      <div><dt>Listas procesadas</dt><dd id="playlists">0</dd></div>
+      <div><dt>Latencia p95</dt><dd id="latencyP95">0 ms</dd></div>
+    </dl>
+
+    <footer>
+      <button id="reset" type="button">Reiniciar estadísticas</button>
+      <small id="since"></small>
+    </footer>
+
+    <section class="diag" aria-labelledby="diagTitle">
+      <h2 id="diagTitle">Diagnóstico</h2>
+      <label class="row toggle">
+        <input type="checkbox" id="diagnostics" />
+        <span>Modo diagnóstico</span>
+      </label>
+      <p class="hint">Guarda qué hizo la extensión, sin direcciones, canales ni datos de tu cuenta. <span id="diagCount"></span></p>
+      <label class="row">
+        <input type="checkbox" id="diagLoggedIn" />
+        <span>Tenía la sesión de Twitch iniciada</span>
+      </label>
+      <label class="row">
+        <input type="checkbox" id="diagGuard" />
+        <span>Browser Guard estaba encendido</span>
+      </label>
+      <div class="actions">
+        <button id="diagExport" type="button">Exportar</button>
+        <button id="diagClear" type="button" class="secondary">Borrar</button>
+      </div>
+    </section>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

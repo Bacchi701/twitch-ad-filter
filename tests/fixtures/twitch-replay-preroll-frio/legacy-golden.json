@@ -1,0 +1,946 @@
+{
+ "schema": 1,
+ "name": "twitch-replay-preroll-frio/legacy-golden",
+ "description": "Salidas doradas del replay del pre-roll en frío: el cuerpo completo de lo que la extensión heredada entrega al reproductor en cada paso de los escenarios A y B de manifest.json. Es un dato de referencia preparado aparte del evaluador (no usa su código) para probar su verificador de invariantes y su lector.",
+ "howToRead": [
+  "Una entrada por petición site de manifest.json (events con kind \"site\"), en el mismo orden. step empieza en 0 y es el «paso» de  (§3 y §5).",
+  "request = archivo de la lista site que pidió el reproductor; file = cuerpo dorado de la respuesta (mismo nombre con legacy- en lugar de site-).",
+  "t = instante en que la lista site llegó al worker (el de manifest.json); at = instante en que el código heredado la entrega en el replay (reloj virtual, latencias de red a 0); tapAt (solo A) = instante que anotó el tap real para esa misma respuesta, entre 0 y 0,04 s después.",
+  "sha256 y bytes son del cuerpo sin las líneas de comentario \"# \". Dos pasos con el mismo sha256 entregan exactamente la misma lista.",
+  "discontinuityBefore = índice del segmento que lleva delante un #EXT-X-DISCONTINUITY, o -1 (mismo convenio que observedLegacy en manifest.json). segments usa los nombres cortos del manifiesto (sin REDACTED- ni .ts).",
+  "action es la rama del código heredado: backup-frio (esperó a la alternativa), backup (empalme con la alternativa en caché) u hold (sin alternativa utilizable para esa variante: repite la última ventana publicada, payload.js:232 y splicer.js:233-238). Es informativa.",
+  "counters son los contadores que el propio código volcó tras esa respuesta (flushMetrics). Informativos: ninguno delata el defecto.",
+  "alternativeRequests: peticiones de la lista embed que hizo el código heredado en el replay (precalentamiento cada 1,8 s y espera en frío) y el evento embed de manifest.json que respondió a cada una. Llega solo hasta la última petición site del escenario, donde acaba el replay: no son todas las que haría el código. En B se corta tras la segunda: la tercera caería en t=7,45 s, 0,09 s después de la última petición site (t=7,36 s), y la respondería b-embed-720p60-01.m3u8 (t=7,54 s), el evento embed que ninguna respuesta usa."
+ ],
+ "method": {
+  "code": "src/worker/payload.js (y src/core) del worktree, sin modificar. src/core es idéntico al de la etiqueta v1.0.0-legacy; payload.js solo difiere en cómo se escribe una constante (el centinela de canal desconocido, commit e73bb84), sin efecto en estos escenarios.",
+  "codeSha256": {
+   "src/worker/payload.js": "b8428227e6978a91850d0196b91b99badd3ca14f25c13f80f143b5a38f20d8f4"
+  },
+  "harness": "Copia de eval/raw/20261010-replay-midroll/harness.mjs (carpeta sin versionar), ejecutada desde una carpeta temporal y con la raíz del repositorio como único cambio. Carga el payload real en Node con un self falso, reloj virtual y red simulada, y lo llama a través del self.fetch que el propio payload parchea. La alternativa se sirve con los eventos embed del manifiesto: cada petición se responde en el siguiente evento embed de esa variante.",
+  "inputs": "Las listas de medios saneadas de esta carpeta que cita manifest.json, sin las líneas de comentario. Cita 30 (18 del escenario A y 12 del B) y el replay usa 29: b-embed-720p60-01.m3u8 (t=7,54 s) llega después de la última petición site del escenario B (t=7,36 s) y ninguna respuesta la usa. alternativeRequests da las listas de la alternativa que sí se sirvieron (8 en A y 2 en B). Las 4 maestras no se usan. Nada sale de eval/raw.",
+  "limits": [
+   "Los instantes son los del manifiesto (CDP, con 10 ms de resolución) y las latencias simuladas son 0: at puede ir hasta 0,04 s por delante de lo que anotó el tap real.",
+   "El arnés usa una maestra sintética con las mismas STABLE-VARIANT-ID (360p30 y 720p60), no master-site.m3u8 ni master-embed.m3u8.",
+   "El escenario B no tiene tap: su salida no se puede comparar con un cuerpo real."
+  ]
+ },
+ "checks": {
+  "A": [
+   {
+    "what": "Frente al resumen observedLegacy de manifest.json (MEDIA-SEQUENCE, DISCONTINUITY-SEQUENCE, posición de la DISCONTINUITY y segmentos)",
+    "result": "10 de 10 iguales"
+   },
+   {
+    "what": "Frente a los cuerpos del tap real de la sesión (eval/raw, sin versionar), saneados con el mismo mapa que los fixtures de entrada; el mapa se dio por bueno porque regenera los 34 fixtures de esta carpeta byte a byte",
+    "result": "10 de 10 cuerpos idénticos byte a byte"
+   },
+   {
+    "what": "El mismo arnés con la sesión cruda entera (55 listas site y 51 embed) frente a los 55 cuerpos del tap real",
+    "result": "55 de 55 cuerpos idénticos"
+   },
+   {
+    "what": "Frente a la imitación de la Fase 2 (eval/raw/20261004-215304-replay/engine.mjs, que no ejecuta payload.js sino src/core)",
+    "result": "10 de 10 cuerpos idénticos"
+   },
+   {
+    "what": "Descargas catalogadas de observedPlayer: cada segmento descargado estaba publicado antes de pedirse",
+    "result": "14 de 14"
+   }
+  ],
+  "B": [
+   {
+    "what": "Frente a un tap real",
+    "result": "no hay tap de esta sesión: sin comprobar"
+   },
+   {
+    "what": "Frente a la imitación de la Fase 2",
+    "result": "9 de 9 cuerpos idénticos"
+   },
+   {
+    "what": "Descargas catalogadas de observedPlayer: cada segmento descargado estaba publicado antes de pedirse",
+    "result": "7 de 7"
+   },
+   {
+    "what": "Lectura a mano de esas 7 descargas: tras los pasos 0, 2, 3 y 4 el reproductor pide, entre 10 y 20 ms después, justo el primer segmento de la lista dorada (t0000, t0003 de 360p30, t0007 y t0011 de 720p60); tras los pasos 5, 6 y 7 pide el siguiente (t0012, t0013 y t0014). t0001-t0002, t0004-t0006 y t0008-t0010 no se descargan nunca",
+    "result": "coherente con la salida dorada en los pasos 0 a 4; el retroceso del paso 5 (MEDIA-SEQUENCE 11 a 10) no se puede confirmar con las descargas"
+   },
+   {
+    "what": "El mismo arnés con la sesión cruda entera (137 listas site y 51 embed) frente a los contadores que volcó la extensión",
+    "result": "segmentsReplaced 53, segmentsRemoved 4, adsBlocked 108, backupMisses 1 y failOpen 0 iguales; backupHits 115 en el replay frente a 116 en la extensión, y 137 listas frente a 131 (su último volcado es anterior al cierre). La diferencia de un acierto cae fuera de este escenario: las 9 listas site hasta t=7,6 s llevan anuncio, y la única lista dudosa es la de t=82,25 s, que llega exactamente 6,00 s después de la última con anuncio (el límite del enfriamiento, con instantes redondeados a 10 ms); el replay la deja pasar y la extensión la habría empalmado [inferido]"
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "id": "A",
+   "responses": [
+    {
+     "step": 0,
+     "request": "site-360p30-00.m3u8",
+     "variant": "360p30",
+     "t": 3.35,
+     "at": 4.32,
+     "tapAt": 4.33,
+     "file": "legacy-360p30-00.m3u8",
+     "sha256": "9ab822b515b97292a319b5c3426150ea8f01d37619acd2a4f9ff96c28b39ec89",
+     "bytes": 704,
+     "action": "backup-frio",
+     "targetDuration": 5,
+     "mediaSequence": 0,
+     "discontinuitySequence": 0,
+     "discontinuityBefore": 0,
+     "segments": [
+      "embed-360p30-t0000",
+      "embed-360p30-t0001",
+      "embed-360p30-t0002"
+     ],
+     "durations": [
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:15:44.846Z",
+     "pdtLast": "2026-10-04T22:15:48.846Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 3,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 1,
+     "request": "site-360p30-01.m3u8",
+     "variant": "360p30",
+     "t": 4.39,
+     "at": 4.39,
+     "tapAt": 4.4,
+     "file": "legacy-360p30-01.m3u8",
+     "sha256": "089bda18da35f83b8166f9ca23e6caaa1ccd6482dc152b5b2648189b89f28763",
+     "bytes": 1001,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 3,
+     "discontinuitySequence": 0,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-360p30-t0003",
+      "embed-360p30-t0004",
+      "embed-360p30-t0005",
+      "embed-360p30-t0006",
+      "embed-360p30-t0007"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:15:50.846Z",
+     "pdtLast": "2026-10-04T22:15:58.846Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 5,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 2,
+     "request": "site-720p60-00.m3u8",
+     "variant": "720p60",
+     "t": 4.6,
+     "at": 4.6,
+     "tapAt": 4.61,
+     "file": "legacy-720p60-00.m3u8",
+     "sha256": "089bda18da35f83b8166f9ca23e6caaa1ccd6482dc152b5b2648189b89f28763",
+     "bytes": 1001,
+     "action": "hold",
+     "targetDuration": 5,
+     "mediaSequence": 3,
+     "discontinuitySequence": 0,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-360p30-t0003",
+      "embed-360p30-t0004",
+      "embed-360p30-t0005",
+      "embed-360p30-t0006",
+      "embed-360p30-t0007"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:15:50.846Z",
+     "pdtLast": "2026-10-04T22:15:58.846Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 0,
+      "backupMisses": 1,
+      "segmentsReplaced": 0,
+      "segmentsRemoved": 5,
+      "failOpen": 0,
+      "mode": "strip"
+     }
+    },
+    {
+     "step": 3,
+     "request": "site-720p60-01.m3u8",
+     "variant": "720p60",
+     "t": 4.89,
+     "at": 4.89,
+     "tapAt": 4.91,
+     "file": "legacy-720p60-01.m3u8",
+     "sha256": "ce9389ea5b895d378eb576e25ac64c6f0d14b164f186d272abe63d368b3d84ec",
+     "bytes": 1022,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 8,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": 0,
+     "segments": [
+      "embed-720p60-t0008",
+      "embed-720p60-t0009",
+      "embed-720p60-t0010",
+      "embed-720p60-t0011",
+      "embed-720p60-t0012"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:16:00.846Z",
+     "pdtLast": "2026-10-04T22:16:08.846Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 5,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 4,
+     "request": "site-720p60-02.m3u8",
+     "variant": "720p60",
+     "t": 6.07,
+     "at": 6.07,
+     "tapAt": 6.08,
+     "file": "legacy-720p60-02.m3u8",
+     "sha256": "26ad7b508a325901ea5cb5f5d8860254b5b1f6e65b9b1a8739859575b3ba3d55",
+     "bytes": 1160,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 8,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-720p60-t0008",
+      "embed-720p60-t0009",
+      "embed-720p60-t0010",
+      "embed-720p60-t0011",
+      "embed-720p60-t0012",
+      "embed-720p60-t0013"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2.417
+     ],
+     "pdtFirst": "2026-10-04T22:16:00.846Z",
+     "pdtLast": "2026-10-04T22:16:10.846Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 1,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 5,
+     "request": "site-720p60-03.m3u8",
+     "variant": "720p60",
+     "t": 8.13,
+     "at": 8.13,
+     "tapAt": 8.14,
+     "file": "legacy-720p60-03.m3u8",
+     "sha256": "afc2f2bbffd38901029f11285645e031e965b16f361fa8b747ad27c1c6a5bd1f",
+     "bytes": 1319,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 8,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-720p60-t0008",
+      "embed-720p60-t0009",
+      "embed-720p60-t0010",
+      "embed-720p60-t0011",
+      "embed-720p60-t0012",
+      "embed-720p60-t0013",
+      "embed-720p60-t0014"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2.417,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:16:00.846Z",
+     "pdtLast": "2026-10-04T22:16:13.262Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 1,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 6,
+     "request": "site-720p60-04.m3u8",
+     "variant": "720p60",
+     "t": 10.18,
+     "at": 10.18,
+     "tapAt": 10.18,
+     "file": "legacy-720p60-04.m3u8",
+     "sha256": "2a31876b76e01761defb132e1e1ce3fc2659be3db8490fc32a819673de0e83f2",
+     "bytes": 1478,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 8,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-720p60-t0008",
+      "embed-720p60-t0009",
+      "embed-720p60-t0010",
+      "embed-720p60-t0011",
+      "embed-720p60-t0012",
+      "embed-720p60-t0013",
+      "embed-720p60-t0014",
+      "embed-720p60-t0015"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2.417,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:16:00.846Z",
+     "pdtLast": "2026-10-04T22:16:15.262Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 1,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 7,
+     "request": "site-720p60-05.m3u8",
+     "variant": "720p60",
+     "t": 12.23,
+     "at": 12.23,
+     "tapAt": 12.25,
+     "file": "legacy-720p60-05.m3u8",
+     "sha256": "285c5d0cd3938e100f706bdd6960016ce283964e9533f075781d673567ba79d7",
+     "bytes": 1637,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 8,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-720p60-t0008",
+      "embed-720p60-t0009",
+      "embed-720p60-t0010",
+      "embed-720p60-t0011",
+      "embed-720p60-t0012",
+      "embed-720p60-t0013",
+      "embed-720p60-t0014",
+      "embed-720p60-t0015",
+      "embed-720p60-t0016"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2.417,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:16:00.846Z",
+     "pdtLast": "2026-10-04T22:16:17.262Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 1,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 8,
+     "request": "site-720p60-06.m3u8",
+     "variant": "720p60",
+     "t": 14.29,
+     "at": 14.29,
+     "tapAt": 14.29,
+     "file": "legacy-720p60-06.m3u8",
+     "sha256": "b256fc996898ee35992ebaeded65eb21391167a63b2e40a4c98d8d736e584523",
+     "bytes": 1796,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 9,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-720p60-t0009",
+      "embed-720p60-t0010",
+      "embed-720p60-t0011",
+      "embed-720p60-t0012",
+      "embed-720p60-t0013",
+      "embed-720p60-t0014",
+      "embed-720p60-t0015",
+      "embed-720p60-t0016",
+      "embed-720p60-t0017",
+      "embed-720p60-t0018"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2.417,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:16:02.846Z",
+     "pdtLast": "2026-10-04T22:16:21.262Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 2,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 9,
+     "request": "site-720p60-07.m3u8",
+     "variant": "720p60",
+     "t": 16.31,
+     "at": 16.31,
+     "tapAt": 16.35,
+     "file": "legacy-720p60-07.m3u8",
+     "sha256": "01d941114421a06f166c155c658362eeb9c415277337634900a124febfbc1c20",
+     "bytes": 1955,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 9,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-720p60-t0009",
+      "embed-720p60-t0010",
+      "embed-720p60-t0011",
+      "embed-720p60-t0012",
+      "embed-720p60-t0013",
+      "embed-720p60-t0014",
+      "embed-720p60-t0015",
+      "embed-720p60-t0016",
+      "embed-720p60-t0017",
+      "embed-720p60-t0018",
+      "embed-720p60-t0019"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2.417,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:16:02.846Z",
+     "pdtLast": "2026-10-04T22:16:23.262Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 1,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    }
+   ],
+   "alternativeRequests": [
+    {
+     "requestedAt": 3.35,
+     "answeredAt": 4.32,
+     "variant": "360p30",
+     "file": "embed-360p30-00.m3u8"
+    },
+    {
+     "requestedAt": 4.6,
+     "answeredAt": 4.66,
+     "variant": "720p60",
+     "file": "embed-720p60-00.m3u8"
+    },
+    {
+     "requestedAt": 6.95,
+     "answeredAt": 7.02,
+     "variant": "720p60",
+     "file": "embed-720p60-01.m3u8"
+    },
+    {
+     "requestedAt": 8.75,
+     "answeredAt": 8.92,
+     "variant": "720p60",
+     "file": "embed-720p60-02.m3u8"
+    },
+    {
+     "requestedAt": 10.55,
+     "answeredAt": 10.62,
+     "variant": "720p60",
+     "file": "embed-720p60-03.m3u8"
+    },
+    {
+     "requestedAt": 12.35,
+     "answeredAt": 12.42,
+     "variant": "720p60",
+     "file": "embed-720p60-04.m3u8"
+    },
+    {
+     "requestedAt": 14.15,
+     "answeredAt": 14.23,
+     "variant": "720p60",
+     "file": "embed-720p60-05.m3u8"
+    },
+    {
+     "requestedAt": 15.95,
+     "answeredAt": 16.03,
+     "variant": "720p60",
+     "file": "embed-720p60-06.m3u8"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "responses": [
+    {
+     "step": 0,
+     "request": "b-site-360p30-00.m3u8",
+     "variant": "360p30",
+     "t": 3.85,
+     "at": 4.82,
+     "file": "b-legacy-360p30-00.m3u8",
+     "sha256": "70fa20e3fce6a4741443f7361cec7e176ca64e46b7f5b169979207efafde9a0c",
+     "bytes": 704,
+     "action": "backup-frio",
+     "targetDuration": 5,
+     "mediaSequence": 0,
+     "discontinuitySequence": 0,
+     "discontinuityBefore": 0,
+     "segments": [
+      "embed-360p30-t0000",
+      "embed-360p30-t0001",
+      "embed-360p30-t0002"
+     ],
+     "durations": [
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:01:58.845Z",
+     "pdtLast": "2026-10-04T22:02:02.845Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 3,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 1,
+     "request": "b-site-360p30-01.m3u8",
+     "variant": "360p30",
+     "t": 4.89,
+     "at": 4.89,
+     "file": "b-legacy-360p30-01.m3u8",
+     "sha256": "9bf74de640055454cd3c6f544a971a585b1d20b822dab7ffec8fa39d21aaaefc",
+     "bytes": 842,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 3,
+     "discontinuitySequence": 0,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-360p30-t0003",
+      "embed-360p30-t0004",
+      "embed-360p30-t0005",
+      "embed-360p30-t0006"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:02:04.845Z",
+     "pdtLast": "2026-10-04T22:02:10.845Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 4,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 2,
+     "request": "b-site-720p60-00.m3u8",
+     "variant": "720p60",
+     "t": 5.18,
+     "at": 5.18,
+     "file": "b-legacy-720p60-00.m3u8",
+     "sha256": "9bf74de640055454cd3c6f544a971a585b1d20b822dab7ffec8fa39d21aaaefc",
+     "bytes": 842,
+     "action": "hold",
+     "targetDuration": 5,
+     "mediaSequence": 3,
+     "discontinuitySequence": 0,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-360p30-t0003",
+      "embed-360p30-t0004",
+      "embed-360p30-t0005",
+      "embed-360p30-t0006"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:02:04.845Z",
+     "pdtLast": "2026-10-04T22:02:10.845Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 0,
+      "backupMisses": 1,
+      "segmentsReplaced": 0,
+      "segmentsRemoved": 4,
+      "failOpen": 0,
+      "mode": "strip"
+     }
+    },
+    {
+     "step": 3,
+     "request": "b-site-720p60-01.m3u8",
+     "variant": "720p60",
+     "t": 5.32,
+     "at": 5.32,
+     "file": "b-legacy-720p60-01.m3u8",
+     "sha256": "47013e12d18139387ec9b3f1f950e346343f5155c04400f8ad948288c27389cb",
+     "bytes": 863,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 7,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": 0,
+     "segments": [
+      "embed-720p60-t0007",
+      "embed-720p60-t0008",
+      "embed-720p60-t0009",
+      "embed-720p60-t0010"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:02:12.845Z",
+     "pdtLast": "2026-10-04T22:02:18.845Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 4,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 4,
+     "request": "b-site-720p60-02.m3u8",
+     "variant": "720p60",
+     "t": 5.78,
+     "at": 5.78,
+     "file": "b-legacy-720p60-02.m3u8",
+     "sha256": "703723ffa85566bcd517b55eac53997233b7c212ae24faeb525d7c77083f7a92",
+     "bytes": 843,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 11,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-720p60-t0011",
+      "embed-720p60-t0012",
+      "embed-720p60-t0013",
+      "embed-720p60-t0014"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:02:20.845Z",
+     "pdtLast": "2026-10-04T22:02:26.845Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 4,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 5,
+     "request": "b-site-720p60-03.m3u8",
+     "variant": "720p60",
+     "t": 6.44,
+     "at": 6.44,
+     "file": "b-legacy-720p60-03.m3u8",
+     "sha256": "115946884eb581d8b2eda66de03b994ab95e0980d3ff8335335501092199597d",
+     "bytes": 1002,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 10,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-720p60-t0010",
+      "embed-720p60-t0011",
+      "embed-720p60-t0012",
+      "embed-720p60-t0013",
+      "embed-720p60-t0014"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:02:18.845Z",
+     "pdtLast": "2026-10-04T22:02:26.845Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 0,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 6,
+     "request": "b-site-720p60-04.m3u8",
+     "variant": "720p60",
+     "t": 6.61,
+     "at": 6.61,
+     "file": "b-legacy-720p60-04.m3u8",
+     "sha256": "115946884eb581d8b2eda66de03b994ab95e0980d3ff8335335501092199597d",
+     "bytes": 1002,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 10,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-720p60-t0010",
+      "embed-720p60-t0011",
+      "embed-720p60-t0012",
+      "embed-720p60-t0013",
+      "embed-720p60-t0014"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:02:18.845Z",
+     "pdtLast": "2026-10-04T22:02:26.845Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 0,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 7,
+     "request": "b-site-720p60-05.m3u8",
+     "variant": "720p60",
+     "t": 6.75,
+     "at": 6.75,
+     "file": "b-legacy-720p60-05.m3u8",
+     "sha256": "115946884eb581d8b2eda66de03b994ab95e0980d3ff8335335501092199597d",
+     "bytes": 1002,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 10,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-720p60-t0010",
+      "embed-720p60-t0011",
+      "embed-720p60-t0012",
+      "embed-720p60-t0013",
+      "embed-720p60-t0014"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:02:18.845Z",
+     "pdtLast": "2026-10-04T22:02:26.845Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 0,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    },
+    {
+     "step": 8,
+     "request": "b-site-720p60-06.m3u8",
+     "variant": "720p60",
+     "t": 7.36,
+     "at": 7.36,
+     "file": "b-legacy-720p60-06.m3u8",
+     "sha256": "115946884eb581d8b2eda66de03b994ab95e0980d3ff8335335501092199597d",
+     "bytes": 1002,
+     "action": "backup",
+     "targetDuration": 5,
+     "mediaSequence": 10,
+     "discontinuitySequence": 1,
+     "discontinuityBefore": -1,
+     "segments": [
+      "embed-720p60-t0010",
+      "embed-720p60-t0011",
+      "embed-720p60-t0012",
+      "embed-720p60-t0013",
+      "embed-720p60-t0014"
+     ],
+     "durations": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "pdtFirst": "2026-10-04T22:02:18.845Z",
+     "pdtLast": "2026-10-04T22:02:26.845Z",
+     "counters": {
+      "adsBlocked": 1,
+      "backupHits": 1,
+      "backupMisses": 0,
+      "segmentsReplaced": 0,
+      "segmentsRemoved": 0,
+      "failOpen": 0,
+      "mode": "backup"
+     }
+    }
+   ],
+   "alternativeRequests": [
+    {
+     "requestedAt": 3.85,
+     "answeredAt": 4.82,
+     "variant": "360p30",
+     "file": "b-embed-360p30-00.m3u8"
+    },
+    {
+     "requestedAt": 5.18,
+     "answeredAt": 5.24,
+     "variant": "720p60",
+     "file": "b-embed-720p60-00.m3u8"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,650 @@
+{
+ "schema": 1,
+ "name": "twitch-replay-preroll-frio",
+ "description": "Pre-roll en frío con alternativa embed limpia: con la extensión heredada el reproductor se congela para siempre. Escenarios mínimos para reproducir sin red el empalme de src/core imitando src/worker/payload.js:171-245.",
+ "howToRead": [
+  "t = segundos desde la apertura de la página: cuándo llegó la respuesta al worker (site) o a la caché de la alternativa (embed).",
+  "kind \"site\": el reproductor pide la lista de medios de `variant` y la extensión la procesa en ese instante (payload.js:300 fija state.hint = variant).",
+  "kind \"embed\": respuesta de backup.refresh para `variant`, es decir, lo que la caché de la alternativa tenía desde ese instante; el reproductor nunca la pide.",
+  "En frío (sin ventana publicada ni caché utilizable) el heredado espera al siguiente embed de la misma variante antes de responder (payload.js:212-216).",
+  "variant = STABLE-VARIANT-ID de la maestra, que es la clave de variante del heredado (payload.js:189 y backup-source.js:250).",
+  "Quitar las líneas que empiezan por \"# \" antes de parsear."
+ ],
+ "variants": {
+  "360p30": {
+   "resolution": "640x360",
+   "bandwidth": 630000
+  },
+  "720p60": {
+   "resolution": "1280x720",
+   "bandwidth": 3422999
+  }
+ },
+ "scenarios": [
+  {
+   "id": "A",
+   "source": "eval/raw (sesión congelada A, canal en español, 2026-10-04)",
+   "events": [
+    {
+     "t": 3.35,
+     "kind": "site",
+     "variant": "360p30",
+     "file": "site-360p30-00.m3u8"
+    },
+    {
+     "t": 4.32,
+     "kind": "embed",
+     "variant": "360p30",
+     "file": "embed-360p30-00.m3u8"
+    },
+    {
+     "t": 4.39,
+     "kind": "site",
+     "variant": "360p30",
+     "file": "site-360p30-01.m3u8"
+    },
+    {
+     "t": 4.6,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "site-720p60-00.m3u8"
+    },
+    {
+     "t": 4.66,
+     "kind": "embed",
+     "variant": "720p60",
+     "file": "embed-720p60-00.m3u8"
+    },
+    {
+     "t": 4.89,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "site-720p60-01.m3u8"
+    },
+    {
+     "t": 6.07,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "site-720p60-02.m3u8"
+    },
+    {
+     "t": 7.02,
+     "kind": "embed",
+     "variant": "720p60",
+     "file": "embed-720p60-01.m3u8"
+    },
+    {
+     "t": 8.13,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "site-720p60-03.m3u8"
+    },
+    {
+     "t": 8.92,
+     "kind": "embed",
+     "variant": "720p60",
+     "file": "embed-720p60-02.m3u8"
+    },
+    {
+     "t": 10.18,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "site-720p60-04.m3u8"
+    },
+    {
+     "t": 10.62,
+     "kind": "embed",
+     "variant": "720p60",
+     "file": "embed-720p60-03.m3u8"
+    },
+    {
+     "t": 12.23,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "site-720p60-05.m3u8"
+    },
+    {
+     "t": 12.42,
+     "kind": "embed",
+     "variant": "720p60",
+     "file": "embed-720p60-04.m3u8"
+    },
+    {
+     "t": 14.23,
+     "kind": "embed",
+     "variant": "720p60",
+     "file": "embed-720p60-05.m3u8"
+    },
+    {
+     "t": 14.29,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "site-720p60-06.m3u8"
+    },
+    {
+     "t": 16.03,
+     "kind": "embed",
+     "variant": "720p60",
+     "file": "embed-720p60-06.m3u8"
+    },
+    {
+     "t": 16.31,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "site-720p60-07.m3u8"
+    }
+   ],
+   "masters": {
+    "site": "master-site.m3u8",
+    "embed": "master-embed.m3u8"
+   },
+   "observedLegacy": {
+    "note": "Lo que recibió el reproductor (tap del self.fetch parcheado), una entrada por petición site y en el mismo orden.",
+    "responses": [
+     {
+      "request": "site-360p30-00.m3u8",
+      "at": 4.33,
+      "mediaSequence": 0,
+      "discontinuitySequence": 0,
+      "discontinuityBefore": 0,
+      "segments": [
+       "embed-360p30-t0000",
+       "embed-360p30-t0001",
+       "embed-360p30-t0002"
+      ]
+     },
+     {
+      "request": "site-360p30-01.m3u8",
+      "at": 4.4,
+      "mediaSequence": 3,
+      "discontinuitySequence": 0,
+      "discontinuityBefore": -1,
+      "segments": [
+       "embed-360p30-t0003",
+       "embed-360p30-t0004",
+       "embed-360p30-t0005",
+       "embed-360p30-t0006",
+       "embed-360p30-t0007"
+      ]
+     },
+     {
+      "request": "site-720p60-00.m3u8",
+      "at": 4.61,
+      "mediaSequence": 3,
+      "discontinuitySequence": 0,
+      "discontinuityBefore": -1,
+      "segments": [
+       "embed-360p30-t0003",
+       "embed-360p30-t0004",
+       "embed-360p30-t0005",
+       "embed-360p30-t0006",
+       "embed-360p30-t0007"
+      ]
+     },
+     {
+      "request": "site-720p60-01.m3u8",
+      "at": 4.91,
+      "mediaSequence": 8,
+      "discontinuitySequence": 1,
+      "discontinuityBefore": 0,
+      "segments": [
+       "embed-720p60-t0008",
+       "embed-720p60-t0009",
+       "embed-720p60-t0010",
+       "embed-720p60-t0011",
+       "embed-720p60-t0012"
+      ]
+     },
+     {
+      "request": "site-720p60-02.m3u8",
+      "at": 6.08,
+      "mediaSequence": 8,
+      "discontinuitySequence": 1,
+      "discontinuityBefore": -1,
+      "segments": [
+       "embed-720p60-t0008",
+       "embed-720p60-t0009",
+       "embed-720p60-t0010",
+       "embed-720p60-t0011",
+       "embed-720p60-t0012",
+       "embed-720p60-t0013"
+      ]
+     },
+     {
+      "request": "site-720p60-03.m3u8",
+      "at": 8.14,
+      "mediaSequence": 8,
+      "discontinuitySequence": 1,
+      "discontinuityBefore": -1,
+      "segments": [
+       "embed-720p60-t0008",
+       "embed-720p60-t0009",
+       "embed-720p60-t0010",
+       "embed-720p60-t0011",
+       "embed-720p60-t0012",
+       "embed-720p60-t0013",
+       "embed-720p60-t0014"
+      ]
+     },
+     {
+      "request": "site-720p60-04.m3u8",
+      "at": 10.18,
+      "mediaSequence": 8,
+      "discontinuitySequence": 1,
+      "discontinuityBefore": -1,
+      "segments": [
+       "embed-720p60-t0008",
+       "embed-720p60-t0009",
+       "embed-720p60-t0010",
+       "embed-720p60-t0011",
+       "embed-720p60-t0012",
+       "embed-720p60-t0013",
+       "embed-720p60-t0014",
+       "embed-720p60-t0015"
+      ]
+     },
+     {
+      "request": "site-720p60-05.m3u8",
+      "at": 12.25,
+      "mediaSequence": 8,
+      "discontinuitySequence": 1,
+      "discontinuityBefore": -1,
+      "segments": [
+       "embed-720p60-t0008",
+       "embed-720p60-t0009",
+       "embed-720p60-t0010",
+       "embed-720p60-t0011",
+       "embed-720p60-t0012",
+       "embed-720p60-t0013",
+       "embed-720p60-t0014",
+       "embed-720p60-t0015",
+       "embed-720p60-t0016"
+      ]
+     },
+     {
+      "request": "site-720p60-06.m3u8",
+      "at": 14.29,
+      "mediaSequence": 9,
+      "discontinuitySequence": 1,
+      "discontinuityBefore": -1,
+      "segments": [
+       "embed-720p60-t0009",
+       "embed-720p60-t0010",
+       "embed-720p60-t0011",
+       "embed-720p60-t0012",
+       "embed-720p60-t0013",
+       "embed-720p60-t0014",
+       "embed-720p60-t0015",
+       "embed-720p60-t0016",
+       "embed-720p60-t0017",
+       "embed-720p60-t0018"
+      ]
+     },
+     {
+      "request": "site-720p60-07.m3u8",
+      "at": 16.35,
+      "mediaSequence": 9,
+      "discontinuitySequence": 1,
+      "discontinuityBefore": -1,
+      "segments": [
+       "embed-720p60-t0009",
+       "embed-720p60-t0010",
+       "embed-720p60-t0011",
+       "embed-720p60-t0012",
+       "embed-720p60-t0013",
+       "embed-720p60-t0014",
+       "embed-720p60-t0015",
+       "embed-720p60-t0016",
+       "embed-720p60-t0017",
+       "embed-720p60-t0018",
+       "embed-720p60-t0019"
+      ]
+     }
+    ]
+   },
+   "observedPlayer": {
+    "downloads": [
+     {
+      "t": 2.69,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 2.7,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 2.7,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 2.7,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 2.7,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 4.33,
+      "segment": "embed-360p30-t0000"
+     },
+     {
+      "t": 4.61,
+      "segment": "embed-360p30-t0003"
+     },
+     {
+      "t": 4.78,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 4.81,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 4.81,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 4.81,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 4.91,
+      "segment": "embed-720p60-t0008"
+     },
+     {
+      "t": 5.04,
+      "segment": "embed-720p60-t0009"
+     },
+     {
+      "t": 5.51,
+      "segment": "embed-720p60-t0010"
+     },
+     {
+      "t": 5.57,
+      "segment": "embed-720p60-t0011"
+     },
+     {
+      "t": 5.79,
+      "segment": "embed-720p60-t0012"
+     },
+     {
+      "t": 6.08,
+      "segment": "embed-720p60-t0013"
+     },
+     {
+      "t": 6.79,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 7.92,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 8.14,
+      "segment": "embed-720p60-t0014"
+     },
+     {
+      "t": 9.78,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 9.94,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 10.19,
+      "segment": "embed-720p60-t0015"
+     },
+     {
+      "t": 11.76,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 11.94,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 12.25,
+      "segment": "embed-720p60-t0016"
+     },
+     {
+      "t": 13.95,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 14.29,
+      "segment": "embed-720p60-t0017"
+     },
+     {
+      "t": 14.36,
+      "segment": "embed-720p60-t0018"
+     },
+     {
+      "t": 15.95,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 16.35,
+      "segment": "embed-720p60-t0019"
+     }
+    ],
+    "mediaEvents": [
+     {
+      "t": 2.01,
+      "type": "video-new",
+      "currentTime": null,
+      "videoHeight": null
+     },
+     {
+      "t": 4.46,
+      "type": "loadstart",
+      "currentTime": 0,
+      "videoHeight": 0
+     },
+     {
+      "t": 4.46,
+      "type": "resize",
+      "currentTime": 0,
+      "videoHeight": 360
+     },
+     {
+      "t": 4.76,
+      "type": "waiting",
+      "currentTime": 0.01,
+      "videoHeight": 360
+     },
+     {
+      "t": 4.76,
+      "type": "playing",
+      "currentTime": 0.01,
+      "videoHeight": 360
+     },
+     {
+      "t": 6.79,
+      "type": "waiting",
+      "currentTime": 1.97,
+      "videoHeight": 360
+     },
+     {
+      "t": 6.96,
+      "type": "pause",
+      "currentTime": 2,
+      "videoHeight": 360
+     }
+    ],
+    "end": {
+     "t": 90.55,
+     "currentTime": 1.999,
+     "readyState": 2,
+     "videoHeight": 360,
+     "paused": true
+    }
+   },
+   "description": "Congelamiento permanente tras un pre-roll en frío con alternativa embed limpia. Verificado: el replay con src/core reproduce las 10 respuestas observadas (tap) exactamente."
+  },
+  {
+   "id": "B",
+   "source": "eval/raw (sesión congelada B, canal en español, 2026-10-04)",
+   "events": [
+    {
+     "t": 3.85,
+     "kind": "site",
+     "variant": "360p30",
+     "file": "b-site-360p30-00.m3u8"
+    },
+    {
+     "t": 4.82,
+     "kind": "embed",
+     "variant": "360p30",
+     "file": "b-embed-360p30-00.m3u8"
+    },
+    {
+     "t": 4.89,
+     "kind": "site",
+     "variant": "360p30",
+     "file": "b-site-360p30-01.m3u8"
+    },
+    {
+     "t": 5.18,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "b-site-720p60-00.m3u8"
+    },
+    {
+     "t": 5.24,
+     "kind": "embed",
+     "variant": "720p60",
+     "file": "b-embed-720p60-00.m3u8"
+    },
+    {
+     "t": 5.32,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "b-site-720p60-01.m3u8"
+    },
+    {
+     "t": 5.78,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "b-site-720p60-02.m3u8"
+    },
+    {
+     "t": 6.44,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "b-site-720p60-03.m3u8"
+    },
+    {
+     "t": 6.61,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "b-site-720p60-04.m3u8"
+    },
+    {
+     "t": 6.75,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "b-site-720p60-05.m3u8"
+    },
+    {
+     "t": 7.36,
+     "kind": "site",
+     "variant": "720p60",
+     "file": "b-site-720p60-06.m3u8"
+    },
+    {
+     "t": 7.54,
+     "kind": "embed",
+     "variant": "720p60",
+     "file": "b-embed-720p60-01.m3u8"
+    }
+   ],
+   "masters": {
+    "site": "b-master-site.m3u8",
+    "embed": "b-master-embed.m3u8"
+   },
+   "observedLegacy": null,
+   "observedPlayer": {
+    "downloads": [
+     {
+      "t": 2.74,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 2.74,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 2.75,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 2.75,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 2.75,
+      "segment": "no-catalogado"
+     },
+     {
+      "t": 4.83,
+      "segment": "embed-360p30-t0000"
+     },
+     {
+      "t": 5.19,
+      "segment": "embed-360p30-t0003"
+     },
+     {
+      "t": 5.33,
+      "segment": "embed-720p60-t0007"
+     },
+     {
+      "t": 5.79,
+      "segment": "embed-720p60-t0011"
+     },
+     {
+      "t": 6.45,
+      "segment": "embed-720p60-t0012"
+     },
+     {
+      "t": 6.62,
+      "segment": "embed-720p60-t0013"
+     },
+     {
+      "t": 6.77,
+      "segment": "embed-720p60-t0014"
+     }
+    ],
+    "mediaEvents": [
+     {
+      "t": 2.07,
+      "type": "video-new",
+      "currentTime": null,
+      "videoHeight": null
+     },
+     {
+      "t": 5.11,
+      "type": "loadstart",
+      "currentTime": 0,
+      "videoHeight": 0
+     },
+     {
+      "t": 5.12,
+      "type": "resize",
+      "currentTime": 0,
+      "videoHeight": 360
+     }
+    ],
+    "end": {
+     "t": 90.62,
+     "currentTime": 0,
+     "readyState": 4,
+     "videoHeight": 360,
+     "paused": true
+    }
+   },
+   "description": "Variante que nunca arranca y en la que además MEDIA-SEQUENCE retrocede (t=6,44 s). Sin tap: el replay explica las 52 descargas de segmentos de la sesión y coincide con los contadores de la extensión."
+  }
+ ]
+}

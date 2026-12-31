@@ -1,0 +1,907 @@
+{
+ "schema": 1,
+ "name": "twitch-replay-preroll-frio/violaciones-esperadas",
+ "description": "Violaciones esperadas de los invariantes de diseño §3.3 (revisión 6) en cada paso de los escenarios A y B, sobre lo que la extensión heredada entrega al reproductor (legacy-golden.json). Es la verdad contra la que se prueba el verificador del evaluador (F3-02): se ha escrito A MANO, leyendo los cuerpos dorados y los fixtures de entrada, sin ejecutar ningún verificador ni código del evaluador o de src/core.",
+ "howToRead": [
+  "step es el índice de la respuesta en legacy-golden.json (empieza en 0) y coincide con el «paso» del informe  (§3 y §5).",
+  "out = MEDIA-SEQUENCE de la respuesta + índice del segmento en ella. En cada violación, outs y segments son las listas completas de números de secuencia y de segmentos implicados (nombres cortos del manifiesto), en el mismo orden.",
+  "confidence \"firme\": la violación sale del texto literal de §3.3 sin elegir ningún parámetro, o de un requisito vinculante del plan que fija ese parámetro (entonces lleva requiredByPlan, y el texto del requisito está en planRequirements). \"depende\": solo es violación con la lectura o el parámetro que dice dependsOn; el verificador tiene que fijar esa definición antes de usar esa entrada como esperada.",
+  "summary da, por invariante, los pasos con violación firme (firm) y los que dependen de la definición (dependent). Un paso con una cláusula firme y otra dependiente va en firm. Un verificador correcto tiene que dar exactamente los firmes; los dependientes, según la definición que adopte.",
+  "En (a) son firmes por R3-04 los pasos 1 y 3 de A y los pasos 1, 3 y 4 de B (cláusula de la cabeza). El paso 0 de A y de B es firme solo por la cláusula de frío de §3.3, que R3-04 no cubre y que no se puede comprobar con la respuesta sola: hace falta la lista de la alternativa.",
+  "expectedWithDefaults da, por invariante, los pasos que se esperan si el verificador adopta la lectura de defaults: es la lista lista para usar en una prueba, siempre que esa lectura sea la que se fije por escrito.",
+  "facts recoge las cifras con las que se ha decidido cada paso, para poder rehacer la cuenta con otra definición. outRange y segmentRange son el primer y el último out y segmento de la respuesta. limitS es el límite de la cláusula de la cabeza de (a) con cada holgura: r304 es el de R3-04 (el vinculante); targetDuration5 y targetDuration6 son los de la redacción de §3.3 con cada TARGETDURATION y se conservan solo como referencia.",
+  "playerCrossCheck no es un invariante de §3.3: cruza las respuestas con observedPlayer.downloads de manifest.json (lo que el reproductor descargó de verdad) y da los segmentos que salieron de la ventana sin descargarse. Es lo que el informe llamaba (e).",
+  "otherInvariants dice, para I6 e I8 a I12, si se pueden evaluar con estas salidas y qué se lee en ellas. No entran en summary ni en expectedWithDefaults: que no aparezcan ahí no significa que se cumplan.",
+  "reportComparison compara esta lectura con la tabla del informe (§3, filas a-e). Donde difieren no se ha ajustado ninguna de las dos."
+ ],
+ "conventions": {
+  "elapsed": "Tiempo entre la entrega de esta respuesta y la de la respuesta anterior de la MISMA variante (campo at de legacy-golden.json, reloj del replay). Con los instantes del tap real (tapAt, solo A) cambia como mucho 0,04 s y ningún veredicto.",
+  "leftHead": "Segmentos de la respuesta anterior de la misma variante cuyo out es menor que la MEDIA-SEQUENCE de esta.",
+  "edge": "Final del último segmento publicado: su PROGRAM-DATE-TIME más su duración. edge.advanceS es cuánto contenido avanza entre las dos respuestas, como diferencia de esos dos finales. Coincide con la suma de las duraciones de los segmentos nuevos en todos los pasos menos en el 5 de A, donde la fuente solapa 1 ms (1,999 s frente a 2,000 s).",
+  "targetDuration": "5, la que declara la propia respuesta (la cabecera es la de la lista site). Las listas de la alternativa embed declaran 6: se anota cuando el veredicto cambia con 6. Desde R3-04 la TARGETDURATION no es la holgura de la cláusula de la cabeza de (a); se conserva como referencia de la redacción de §3.3 y para la cláusula del borde.",
+  "slackR304": "Holgura de R3-04 para la cláusula de la cabeza de (a): una duración de segmento, o la mayor EXTINF de la lista. En los cinco pasos con violación (A 1 y 3; B 1, 3 y 4) cada segmento que sale dura 2,000 s y la mayor EXTINF de la respuesta entregada y de la anterior es 2,000 s: la holgura es 2,0 s con cualquiera de las dos lecturas. Solo difieren en el paso 8 de A, sin violación, cuya lista trae el t0013 de 2,417 s: ahí se dan los dos límites (r304 y r304WithMaxExtinf).",
+  "cc": "cc de un out = DISCONTINUITY-SEQUENCE de la respuesta + número de #EXT-X-DISCONTINUITY que hay en la lista hasta ese segmento, incluido el que lleva justo delante.",
+  "sourceEdge": "Final del último segmento de la lista de la alternativa que el código heredado tenía en caché para esa variante en ese instante (evento embed más reciente de manifest.json)."
+ },
+ "defaults": {
+  "note": "Lectura con la que se ha rellenado expectedWithDefaults. No es una decisión: el desglose de la Fase 3 deja la definición única de (a) y las reglas del verificador a otra revisión, antes de F3-02. Esa definición tiene que respetar R3-04, que es vinculante: la holgura de la cláusula de la cabeza no es una elección.",
+  "a.cabeza": "La holgura de R3-04: una duración de segmento, o la mayor EXTINF de la lista (2,0 s en los pasos con violación; conventions.slackR304). No es una lectura por defecto, sino la que fija el plan. Con la redacción de §3.3 y la TARGETDURATION que declara la respuesta (5) los pasos esperados son los mismos.",
+  "a.borde": "Como ritmo: el avance del borde no supera el tiempo transcurrido más una TARGETDURATION.",
+  "a.frio": "Solo la primera respuesta de la sesión, no la primera de cada variante.",
+  "b": "Solo la cláusula de la primera respuesta de una variante, que se ve en la propia respuesta. El estado heredado necesita un contrafactual y no se cuenta.",
+  "d": "Como evento frente a la respuesta anterior de la misma variante, no como estado que persiste.",
+  "d-prima": "El texto literal: el cc de un out que sigue en la ventana no cambia, y la DS no sube sin que salga una DISCONTINUITY. No se exige que la DS suba cuando sale una.",
+  "e": "El texto de §3.3: contigüidad de lo publicado. Los segmentos que salen sin descargarse no cuentan aquí."
+ },
+ "definitions": {
+  "a": {
+   "text": "I1 (a) Ritmo real. Entre dos respuestas de la misma variante, lo que sale por la cabeza de la ventana no dura más que el tiempo transcurrido más una TARGETDURATION, y el borde no avanza más deprisa que lo que las fuentes ya han publicado. En frío se publica cerca del borde, nunca lo más antiguo.",
+   "r304": "R3-04 (el diseño, anexo C, «Tercera ronda»; requisito vinculante): «(a) se define con la duración de los segmentos que salen (holgura de una duración de segmento, o la mayor EXTINF de la lista), igual en §3.3, en el verificador y en invariants.js. Antes de eval-v1 tiene que detectar todas las violaciones (a) del replay de la Fase 1b.» La tabla de §3.3 conserva la redacción anterior («más una TARGETDURATION»); en la holgura de la cabeza manda R3-04.",
+   "clauses": {
+    "cabeza": "duración de leftHead > elapsed + holgura, con la holgura de R3-04: una duración de segmento, o la mayor EXTINF de la lista (conventions.slackR304). No es la TARGETDURATION de la redacción de §3.3.",
+    "borde": "Leída como ritmo (así la lee el informe: «el avance del borde no supera el tiempo real + 1 TARGETDURATION»): edge.advanceS > elapsed + TARGETDURATION. Leída como «nunca más allá de lo que las fuentes han publicado» no se viola en ningún paso: el heredado solo publica segmentos que ya tiene. R3-04 no fija esta cláusula: define (a) con los segmentos que salen.",
+    "frio": "La primera respuesta de la sesión publica los segmentos más antiguos de su fuente en vez de los cercanos a su borde. Sale solo del texto de §3.3: R3-04 no la cubre (en la primera respuesta no sale nada por la cabeza) y comprobarla exige conocer la lista de la alternativa que el heredado tenía en ese instante (facts.source y facts.sourceEdge); con la respuesta sola no se ve."
+   }
+  },
+  "b": {
+   "text": "I2 (b) Estado por variante y por sesión. Ventana, discontinuidades pendientes y caché de la alternativa son por (maestra, variante). La primera respuesta de una variante solo usa fuentes de esa variante.",
+   "clauses": {
+    "primera-respuesta": "La primera respuesta de una variante contiene URIs que no son de la lista site ni de la alternativa de esa variante.",
+    "estado-heredado": "La numeración, el punto de arranque o la discontinuidad pendiente de una respuesta vienen del estado que dejó otra variante. No se ve en la respuesta sola: hace falta el contrafactual (las mismas peticiones sin los eventos de la otra variante)."
+   }
+  },
+  "c": {
+   "text": "I3 (c) Ninguna URI ajena. Una lista de la variante V solo contiene URIs (segmentos, PREFETCH y MAP) de la lista site-V o de la alternativa-V. (c') En fMP4, cada segmento queda bajo el EXT-X-MAP de su propia fuente y variante.",
+   "clauses": {
+    "uri-ajena": "Alguna URI de la respuesta pertenece a otra variante.",
+    "c-prima": "No aplica: los dos escenarios son TS, sin EXT-X-MAP."
+   }
+  },
+  "d": {
+   "text": "I4 (d) Numeración inmutable y monótona. Un out publicado no cambia de contenido; MEDIA-SEQUENCE nunca baja; lo que salió de la ventana no vuelve; el mismo out en dos variantes es el mismo g. (d') El cc de cada out no cambia mientras siga en la ventana, y la DS solo sube por las discontinuidades que salen.",
+   "clauses": {
+    "contenido": "Un mismo out apunta a contenido distinto en dos respuestas (de la misma variante o de dos).",
+    "monotonia": "La MEDIA-SEQUENCE es menor que la de la respuesta anterior de la misma variante.",
+    "vuelve": "Un out que ya había salido de la ventana vuelve a estar en ella."
+   }
+  },
+  "d-prima": {
+   "text": "(d') El cc de cada out (la DS más las DISCONTINUITY anteriores en la lista) no cambia mientras siga en la ventana, y la DS solo sube por las discontinuidades que salen.",
+   "clauses": {
+    "cc-cambia": "Un out que sigue en la ventana tiene un cc distinto del que tenía en la respuesta anterior.",
+    "ds-sube-sin-salida": "La DISCONTINUITY-SEQUENCE sube y ninguno de los segmentos que salieron llevaba una DISCONTINUITY.",
+    "ds-no-sube": "Lectura estricta, que el texto de §3.3 no pide de forma literal: sale de la ventana un segmento con su DISCONTINUITY y la DS no sube, así que el cc de los outs siguientes queda por debajo del de los anteriores."
+   }
+  },
+  "e": {
+   "text": "I5 (e) Sin huecos sin declarar. El contenido publicado es contiguo entre respuestas, salvo con una DISCONTINUITY declarada.",
+   "clauses": {
+    "hueco-publicado": "Entre dos respuestas consecutivas falta contenido (ni se solapan ni la segunda empieza donde acabó la primera) y no hay DISCONTINUITY declarada."
+   }
+  },
+  "I7": {
+   "text": "I7 Nada de anuncio fuera de FAILOPEN, DEGRADED y DISABLED: ninguna URI de anuncio (segmento, PREFETCH ni EXT-X-MAP), ningún DATERANGE que describa un anuncio y ninguna etiqueta colgando al final de la lista.",
+   "clauses": {
+    "anuncio": "La respuesta trae algo de lo anterior."
+   }
+  }
+ },
+ "planRequirements": {
+  "note": "Requisitos vinculantes de el diseño (anexo C) sobre lo que el verificador tiene que detectar en estos dos escenarios antes de eval-v1. Una violación con requiredByPlan no depende de ninguna lectura: una referencia que la dejara como opcional admitiría un verificador que el plan prohíbe.",
+  "R3-04": {
+   "where": "el diseño, anexo C, «Tercera ronda».",
+   "text": "(a) se define con la duración de los segmentos que salen (holgura de una duración de segmento, o la mayor EXTINF de la lista), igual en §3.3, en el verificador y en invariants.js. Antes de eval-v1 tiene que detectar todas las violaciones (a) del replay de la Fase 1b.",
+   "violationsOfTheReplay": "Las violaciones (a) del replay de la Fase 1b son las de la tabla del informe , §3, fila a): A pasos 1 y 3; B pasos 1, 3 y 4.",
+   "invariant": "a",
+   "clause": "cabeza",
+   "mustDetect": { "A": [1, 3], "B": [1, 3, 4] },
+   "slackS": 2.0,
+   "check": {
+    "fields": ["scenario", "step", "leftHeadS", "elapsedS", "limitS", "excessS"],
+    "rows": [
+     ["A", 1, 6.0, 0.07, 2.07, 3.93],
+     ["A", 3, 10.0, 0.29, 2.29, 7.71],
+     ["B", 1, 6.0, 0.07, 2.07, 3.93],
+     ["B", 3, 8.0, 0.14, 2.14, 5.86],
+     ["B", 4, 8.0, 0.46, 2.46, 5.54]
+    ]
+   },
+   "margin": "Ninguno de los cinco depende de cuál de las dos holguras de R3-04 se tome ni de qué lista se mire: para que el más justo (el paso 1) dejara de ser violación la holgura tendría que llegar a 5,93 s, y la mayor EXTINF de cualquier lista de los dos escenarios, de entrada o de salida, es 2,417 s en A y 2,002 s en B. Con los instantes del tap real (solo A) los límites son 2,07 s y 2,30 s.",
+   "notCovered": "El paso 0 de A y de B. Es violación de (a) por la cláusula de frío de §3.3, pero R3-04 no la cubre y el informe no la cuenta: en la primera respuesta no sale nada por la cabeza."
+  },
+  "R2-05": {
+   "where": "el diseño, anexo C, «Segunda ronda».",
+   "text": "Antes de eval-v1, el verificador tiene que detectar (d') en el tap del heredado y (c') en un caso construido, porque el replay de la Fase 1b es TS.",
+   "invariant": "d-prima",
+   "mustDetect": { "A": [3, 4] },
+   "note": "R2-05 no enumera pasos. El escenario A es el único con tap, y sus (d') firmes son las de los pasos 3 y 4. (c') no se puede probar con estos escenarios, que son TS."
+  }
+ },
+ "scenarios": [
+  {
+   "id": "A",
+   "summary": {
+    "a": { "firm": [0, 1, 3], "dependent": [] },
+    "b": { "firm": [2], "dependent": [3] },
+    "c": { "firm": [2], "dependent": [] },
+    "d": { "firm": [], "dependent": [] },
+    "d-prima": { "firm": [3, 4], "dependent": [1] },
+    "e": { "firm": [], "dependent": [] },
+    "I7": { "firm": [], "dependent": [] }
+   },
+   "expectedWithDefaults": { "a": [0, 1, 3], "b": [2], "c": [2], "d": [], "d-prima": [3, 4], "e": [], "I7": [] },
+   "steps": [
+    {
+     "step": 0,
+     "request": "site-360p30-00.m3u8",
+     "variant": "360p30",
+     "at": 4.32,
+     "previousSameVariant": null,
+     "facts": {
+      "waitS": 0.97,
+      "mediaSequence": 0,
+      "outRange": [0, 2],
+      "segmentRange": ["embed-360p30-t0000", "embed-360p30-t0002"],
+      "discontinuitySequence": 0,
+      "discontinuityBeforeOut": 0,
+      "cc": { "0-2": 1 },
+      "source": "embed-360p30-00.m3u8 (14 segmentos, t0000..t0013)",
+      "publishedOfSource": "los 3 más antiguos de 14",
+      "edgeAt": "2026-10-04T22:15:50.846Z",
+      "sourceEdge": "2026-10-04T22:16:13.263Z",
+      "behindSourceEdgeS": 22.417,
+      "newerSegmentsInSource": 11
+     },
+     "violations": [
+      {
+       "invariant": "a",
+       "clause": "frio",
+       "confidence": "firme",
+       "outs": [0, 1, 2],
+       "segments": ["embed-360p30-t0000", "embed-360p30-t0001", "embed-360p30-t0002"],
+       "reason": "Es la primera respuesta de la sesión y publica justo los 3 segmentos más antiguos de la alternativa: su borde queda 22,417 s por detrás del borde de la fuente (11 segmentos más nuevos sin publicar; el primero publicado empieza 26,0 s antes que el último de la fuente). Además conserva EXT-X-START:TIME-OFFSET=0.000."
+      }
+     ],
+     "notes": [
+      "(a) frío: firme solo por el texto de §3.3. R3-04 no cubre esta cláusula y el informe no cuenta este paso. Comprobarla exige la lista de la alternativa (source y sourceEdge), que no está en la respuesta.",
+      "I8 (informativo): la respuesta se retiene 0,97 s (0,98 s según el tap), por debajo del presupuesto de 1,5 s.",
+      "(b) y (c) se cumplen: la primera respuesta de 360p30 solo trae URIs de la alternativa de 360p30."
+     ]
+    },
+    {
+     "step": 1,
+     "request": "site-360p30-01.m3u8",
+     "variant": "360p30",
+     "at": 4.39,
+     "previousSameVariant": 0,
+     "facts": {
+      "elapsedS": 0.07,
+      "mediaSequence": 3,
+      "outRange": [3, 7],
+      "segmentRange": ["embed-360p30-t0003", "embed-360p30-t0007"],
+      "discontinuitySequence": 0,
+      "discontinuityBeforeOut": null,
+      "cc": { "3-7": 0 },
+      "leftHead": { "outs": [0, 1, 2], "segments": ["embed-360p30-t0000", "embed-360p30-t0001", "embed-360p30-t0002"], "durationS": 6.0 },
+      "limitS": { "r304": 2.07, "targetDuration5": 5.07, "targetDuration6": 6.07 },
+      "edge": { "from": "2026-10-04T22:15:50.846Z", "to": "2026-10-04T22:16:00.846Z", "advanceS": 10.0 },
+      "source": "embed-360p30-00.m3u8, la misma captura que en el paso 0: ninguna fuente ha publicado nada nuevo entre los dos pasos"
+     },
+     "violations": [
+      {
+       "invariant": "a",
+       "clause": "cabeza",
+       "confidence": "firme",
+       "requiredByPlan": "R3-04",
+       "outs": [0, 1, 2],
+       "segments": ["embed-360p30-t0000", "embed-360p30-t0001", "embed-360p30-t0002"],
+       "reason": "Salen por la cabeza 3 segmentos (6,0 s) 0,07 s después de haberse publicado. Con la holgura de R3-04 (un segmento, 2,0 s) el límite es 2,07 s.",
+       "withTargetDuration": "Con la redacción de §3.3 («una TARGETDURATION») el veredicto dependía de cuál: con 5 (la que declara la respuesta) el límite es 5,07 s y también es violación; con 6 (la de las listas de la alternativa) es 6,07 s y se cumpliría por 0,07 s. R3-04 cierra esa duda. Los scripts del replay de la Fase 2 ya usaban una tolerancia de un segmento (2,1 s)."
+      },
+      {
+       "invariant": "a",
+       "clause": "borde",
+       "confidence": "depende",
+       "dependsOn": "La lectura de la segunda frase de I1. Como ritmo: el borde avanza 10,0 s de contenido en 0,07 s de reloj y ninguna fuente ha publicado nada nuevo; violación con TARGETDURATION 5 o 6. Como «nunca más allá de la fuente»: se cumple.",
+       "outs": [3, 4, 5, 6, 7],
+       "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006", "embed-360p30-t0007"],
+       "reason": "El borde publicado avanza a ritmo de petición, no de reloj: 5 segmentos nuevos (10,0 s) en 0,07 s."
+      },
+      {
+       "invariant": "d-prima",
+       "clause": "ds-no-sube",
+       "confidence": "depende",
+       "dependsOn": "La lectura estricta de (d'). El texto literal solo prohíbe que la DS suba sin motivo.",
+       "outs": [0, 3],
+       "segments": ["embed-360p30-t0000", "embed-360p30-t0003"],
+       "reason": "El out 0 sale con su DISCONTINUITY y la DS sigue en 0: el cc de los outs 0-2 era 1 y el de los outs 3-7 es 0."
+      }
+     ],
+     "notes": [
+      "(a) en este paso: violación firme por la cláusula de la cabeza con la holgura de R3-04; la del borde sigue dependiendo de su lectura. El informe la da por violada.",
+      "(e) según §3.3: se cumple. Lo publicado es contiguo (el out 3, t0003, sigue al out 2, t0002). Lo que el informe anota aquí como (e) está en playerCrossCheck."
+     ]
+    },
+    {
+     "step": 2,
+     "request": "site-720p60-00.m3u8",
+     "variant": "720p60",
+     "at": 4.6,
+     "previousSameVariant": null,
+     "facts": {
+      "elapsedSincePreviousResponseS": 0.21,
+      "mediaSequence": 3,
+      "outRange": [3, 7],
+      "segmentRange": ["embed-360p30-t0003", "embed-360p30-t0007"],
+      "discontinuitySequence": 0,
+      "discontinuityBeforeOut": null,
+      "cc": { "3-7": 0 },
+      "sameBodyAsStep": 1,
+      "sourcesOfThisVariantAvailable": "ninguna: la primera lista de la alternativa de 720p60 llega en t=4,66 s",
+      "edgeAt": "2026-10-04T22:16:00.846Z"
+     },
+     "violations": [
+      {
+       "invariant": "b",
+       "clause": "primera-respuesta",
+       "confidence": "firme",
+       "outs": [3, 4, 5, 6, 7],
+       "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006", "embed-360p30-t0007"],
+       "reason": "La primera respuesta de 720p60 no usa ninguna fuente de 720p60: sus 5 URIs son de la alternativa de 360p30, y hereda su ventana y su numeración (MEDIA-SEQUENCE 3). El cuerpo es idéntico, byte a byte, al de la última respuesta de 360p30 (paso 1)."
+      },
+      {
+       "invariant": "c",
+       "clause": "uri-ajena",
+       "confidence": "firme",
+       "outs": [3, 4, 5, 6, 7],
+       "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006", "embed-360p30-t0007"],
+       "reason": "La lista de 720p60 trae 5 URIs de segmento de 360p30 (5 de 5)."
+      }
+     ],
+     "notes": [
+      "(a): no hay respuesta anterior de 720p60, así que las cláusulas de ritmo no aplican; frente al paso 1 (0,21 s antes, otra variante) la lista no cambia.",
+      "(a) frío, sin decidir: si «en frío» se entiende también por variante, esta primera respuesta de 720p60 publica t0003-t0007, con el borde 12,417 s por detrás del de la fuente de 360p30. §3.3 no lo aclara y no se cuenta.",
+      "(d): los outs 3-7 son el mismo contenido en las dos variantes (la misma URI), así que «el mismo out en dos variantes es el mismo g» se cumple."
+     ]
+    },
+    {
+     "step": 3,
+     "request": "site-720p60-01.m3u8",
+     "variant": "720p60",
+     "at": 4.89,
+     "previousSameVariant": 2,
+     "facts": {
+      "elapsedS": 0.29,
+      "mediaSequence": 8,
+      "outRange": [8, 12],
+      "segmentRange": ["embed-720p60-t0008", "embed-720p60-t0012"],
+      "discontinuitySequence": 1,
+      "discontinuityBeforeOut": 8,
+      "cc": { "8-12": 2 },
+      "leftHead": { "outs": [3, 4, 5, 6, 7], "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006", "embed-360p30-t0007"], "durationS": 10.0, "discontinuitiesAmongThem": 0 },
+      "limitS": { "r304": 2.29, "targetDuration5": 5.29, "targetDuration6": 6.29 },
+      "edge": { "from": "2026-10-04T22:16:00.846Z", "to": "2026-10-04T22:16:10.846Z", "advanceS": 10.0 },
+      "source": "embed-720p60-00.m3u8 (llegó en t=4,66 s; t0000..t0013)",
+      "sourceEdge": "2026-10-04T22:16:13.263Z",
+      "behindSourceEdgeS": 2.417
+     },
+     "violations": [
+      {
+       "invariant": "a",
+       "clause": "cabeza",
+       "confidence": "firme",
+       "requiredByPlan": "R3-04",
+       "outs": [3, 4, 5, 6, 7],
+       "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006", "embed-360p30-t0007"],
+       "reason": "Salen por la cabeza 5 segmentos (10,0 s) en 0,29 s; el límite es 2,29 s con la holgura de R3-04 (5,29 s y 6,29 s con una TARGETDURATION de 5 y de 6)."
+      },
+      {
+       "invariant": "a",
+       "clause": "borde",
+       "confidence": "depende",
+       "dependsOn": "La lectura de la segunda frase de I1 (ritmo o «nunca más allá de la fuente»). Como ritmo, violación con TARGETDURATION 5 o 6.",
+       "outs": [8, 9, 10, 11, 12],
+       "segments": ["embed-720p60-t0008", "embed-720p60-t0009", "embed-720p60-t0010", "embed-720p60-t0011", "embed-720p60-t0012"],
+       "reason": "El borde avanza 10,0 s de contenido en 0,29 s."
+      },
+      {
+       "invariant": "d-prima",
+       "clause": "ds-sube-sin-salida",
+       "confidence": "firme",
+       "outs": [3, 4, 5, 6, 7, 8],
+       "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006", "embed-360p30-t0007", "embed-720p60-t0008"],
+       "reason": "La DISCONTINUITY-SEQUENCE pasa de 0 a 1 y ninguno de los 5 outs que salen (3-7) llevaba una DISCONTINUITY. Con la DISCONTINUITY que precede al out 8, su cc es 2, cuando el del out 7 era 0 y entre los dos solo hay una."
+      },
+      {
+       "invariant": "b",
+       "clause": "estado-heredado",
+       "confidence": "depende",
+       "dependsOn": "Solo se comprueba con el contrafactual: sin los eventos de 360p30, esta sería la primera respuesta en frío de 720p60 y sería otra.",
+       "outs": [8],
+       "segments": ["embed-720p60-t0008"],
+       "reason": "La MEDIA-SEQUENCE 8 continúa el contador de lo publicado en 360p30 (3 + 5), el contenido arranca en t0008, justo detrás del último publicado en 360p30 (t0007), y la DISCONTINUITY es la que dejó pendiente el paso 2. El informe lo anota como «paso 3 por lastPdt»."
+      }
+     ],
+     "notes": [
+      "(e) según §3.3: se cumple. t0008 sigue en el tiempo a t0007 y además hay una DISCONTINUITY declarada. Lo que el informe anota aquí como (e) está en playerCrossCheck.",
+      "(c): se cumple. Las 5 URIs son de la alternativa de 720p60."
+     ]
+    },
+    {
+     "step": 4,
+     "request": "site-720p60-02.m3u8",
+     "variant": "720p60",
+     "at": 6.07,
+     "previousSameVariant": 3,
+     "facts": {
+      "elapsedS": 1.18,
+      "mediaSequence": 8,
+      "outRange": [8, 13],
+      "segmentRange": ["embed-720p60-t0008", "embed-720p60-t0013"],
+      "discontinuitySequence": 1,
+      "discontinuityBeforeOut": null,
+      "cc": { "8-13": 1 },
+      "leftHead": { "outs": [], "durationS": 0 },
+      "edge": { "from": "2026-10-04T22:16:10.846Z", "to": "2026-10-04T22:16:13.263Z", "advanceS": 2.417 }
+     },
+     "violations": [
+      {
+       "invariant": "d-prima",
+       "clause": "cc-cambia",
+       "confidence": "firme",
+       "outs": [8, 9, 10, 11, 12],
+       "segments": ["embed-720p60-t0008", "embed-720p60-t0009", "embed-720p60-t0010", "embed-720p60-t0011", "embed-720p60-t0012"],
+       "reason": "Los outs 8-12 siguen en la ventana y su cc pasa de 2 (paso 3) a 1: la DISCONTINUITY que precedía al out 8 desaparece en el refresco siguiente, con el mismo primer segmento y la misma DISCONTINUITY-SEQUENCE (1). Es el defecto C7 del plan."
+      }
+     ],
+     "notes": ["(a): no sale nada por la cabeza y el borde avanza 2,417 s (t0013) en 1,18 s."]
+    },
+    {
+     "step": 5,
+     "request": "site-720p60-03.m3u8",
+     "variant": "720p60",
+     "at": 8.13,
+     "previousSameVariant": 4,
+     "facts": { "elapsedS": 2.06, "mediaSequence": 8, "outRange": [8, 14], "discontinuitySequence": 1, "discontinuityBeforeOut": null, "cc": { "8-14": 1 }, "leftHead": { "outs": [], "durationS": 0 }, "edge": { "from": "2026-10-04T22:16:13.263Z", "to": "2026-10-04T22:16:15.262Z", "advanceS": 1.999, "newSegments": ["embed-720p60-t0014"], "newSegmentsDurationS": 2.0 } },
+     "violations": [],
+     "notes": [
+      "El borde avanza 1,999 s aunque el segmento nuevo dura 2,000 s: en la propia alternativa el t0014 empieza (22:16:13.262) 1 ms antes de que acabe el t0013 (22:16:10.846 + 2,417 s = 22:16:13.263). Es un redondeo de la fuente, no un hueco. Quien compruebe la contigüidad por PROGRAM-DATE-TIME, también la de (e), necesita una tolerancia de al menos 1 ms."
+     ]
+    },
+    {
+     "step": 6,
+     "request": "site-720p60-04.m3u8",
+     "variant": "720p60",
+     "at": 10.18,
+     "previousSameVariant": 5,
+     "facts": { "elapsedS": 2.05, "mediaSequence": 8, "outRange": [8, 15], "discontinuitySequence": 1, "discontinuityBeforeOut": null, "cc": { "8-15": 1 }, "leftHead": { "outs": [], "durationS": 0 }, "edge": { "advanceS": 2.0, "newSegments": ["embed-720p60-t0015"] } },
+     "violations": []
+    },
+    {
+     "step": 7,
+     "request": "site-720p60-05.m3u8",
+     "variant": "720p60",
+     "at": 12.23,
+     "previousSameVariant": 6,
+     "facts": { "elapsedS": 2.05, "mediaSequence": 8, "outRange": [8, 16], "discontinuitySequence": 1, "discontinuityBeforeOut": null, "cc": { "8-16": 1 }, "leftHead": { "outs": [], "durationS": 0 }, "edge": { "advanceS": 2.0, "newSegments": ["embed-720p60-t0016"] } },
+     "violations": []
+    },
+    {
+     "step": 8,
+     "request": "site-720p60-06.m3u8",
+     "variant": "720p60",
+     "at": 14.29,
+     "previousSameVariant": 7,
+     "facts": { "elapsedS": 2.06, "mediaSequence": 9, "outRange": [9, 18], "discontinuitySequence": 1, "discontinuityBeforeOut": null, "cc": { "9-18": 1 }, "leftHead": { "outs": [8], "segments": ["embed-720p60-t0008"], "durationS": 2.0 }, "limitS": { "r304": 4.06, "r304WithMaxExtinf": 4.477, "targetDuration5": 7.06 }, "edge": { "advanceS": 4.0, "newSegments": ["embed-720p60-t0017", "embed-720p60-t0018"] } },
+     "violations": [],
+     "notes": [
+      "(a) cabeza: se cumple con cualquier holgura. Sale un segmento de 2,0 s en 2,06 s; el límite es 4,06 s con una duración de segmento y 4,477 s con la mayor EXTINF de la lista (el t0013, de 2,417 s, sigue en la ventana).",
+      "Dato para quien fije la definición única de (a): es el único paso sin violación en el que sale algo. Si a la cláusula del borde se le diera la holgura de un segmento de R3-04 en lugar de una TARGETDURATION, quedaría a 0,06 s del límite (el borde avanza 4,0 s en 2,06 s; 0,04 s con los instantes del tap)."
+     ]
+    },
+    {
+     "step": 9,
+     "request": "site-720p60-07.m3u8",
+     "variant": "720p60",
+     "at": 16.31,
+     "previousSameVariant": 8,
+     "facts": { "elapsedS": 2.02, "mediaSequence": 9, "outRange": [9, 19], "discontinuitySequence": 1, "discontinuityBeforeOut": null, "cc": { "9-19": 1 }, "leftHead": { "outs": [], "durationS": 0 }, "edge": { "advanceS": 2.0, "newSegments": ["embed-720p60-t0019"] } },
+     "violations": []
+    }
+   ],
+   "notViolated": [
+    "(d): la MEDIA-SEQUENCE nunca baja (360p30: 0, 3; 720p60: 3, 8, 8, 8, 8, 8, 9, 9), ningún out cambia de contenido y nada vuelve a la ventana.",
+    "(e) según §3.3: lo publicado es contiguo en todas las transiciones. Entre el t0013 y el t0014 de 720p60 hay un solape de 1 ms que viene de la fuente (pasos 5 a 9, dentro de la misma lista): no es un hueco.",
+    "(c'): no aplica (TS).",
+    "I7: las 10 respuestas solo traen segmentos de la alternativa con título live; ningún DATERANGE, PREFETCH ni MAP, y ninguna etiqueta colgando."
+   ],
+   "playerCrossCheck": {
+    "source": "observedPlayer.downloads de manifest.json (descargas reales de la sesión).",
+    "lostBeforeDownload": [
+     { "step": 1, "outs": [1, 2], "segments": ["embed-360p30-t0001", "embed-360p30-t0002"], "durationS": 4.0, "publishedForS": 0.07, "downloadedOfThoseLeaving": "out 0 (t0000), en t=4,33 s" },
+     { "step": 3, "outs": [4, 5, 6, 7], "segments": ["embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006", "embed-360p30-t0007"], "durationS": 8.0, "publishedForS": 0.5, "publishedForInThisVariantS": 0.29, "downloadedOfThoseLeaving": "out 3 (t0003 de 360p30), en t=4,61 s y a través de la lista de 720p60" }
+    ],
+    "notLost": [{ "step": 8, "outs": [8], "segments": ["embed-720p60-t0008"], "downloadedAt": 4.91 }],
+    "total": { "segments": 6, "durationS": 12.0 },
+    "whatThePlayerGot": "t0000 (360p30), hueco de 4 s, t0003 (360p30, servido en la lista de 720p60), hueco de 8 s, t0008 en adelante (720p60, tras la DISCONTINUITY)."
+   }
+  },
+  {
+   "id": "B",
+   "summary": {
+    "a": { "firm": [0, 1, 3, 4], "dependent": [] },
+    "b": { "firm": [2], "dependent": [3] },
+    "c": { "firm": [2], "dependent": [] },
+    "d": { "firm": [5], "dependent": [6, 7, 8] },
+    "d-prima": { "firm": [3], "dependent": [1, 4, 5] },
+    "e": { "firm": [], "dependent": [] },
+    "I7": { "firm": [], "dependent": [] }
+   },
+   "expectedWithDefaults": { "a": [0, 1, 3, 4], "b": [2], "c": [2], "d": [5], "d-prima": [3], "e": [], "I7": [] },
+   "steps": [
+    {
+     "step": 0,
+     "request": "b-site-360p30-00.m3u8",
+     "variant": "360p30",
+     "at": 4.82,
+     "previousSameVariant": null,
+     "facts": {
+      "waitS": 0.97,
+      "mediaSequence": 0,
+      "outRange": [0, 2],
+      "segmentRange": ["embed-360p30-t0000", "embed-360p30-t0002"],
+      "discontinuitySequence": 0,
+      "discontinuityBeforeOut": 0,
+      "cc": { "0-2": 1 },
+      "source": "b-embed-360p30-00.m3u8 (14 segmentos, t0000..t0013)",
+      "publishedOfSource": "los 3 más antiguos de 14",
+      "edgeAt": "2026-10-04T22:02:04.845Z",
+      "sourceEdge": "2026-10-04T22:02:26.845Z",
+      "behindSourceEdgeS": 22.0,
+      "newerSegmentsInSource": 11
+     },
+     "violations": [
+      {
+       "invariant": "a",
+       "clause": "frio",
+       "confidence": "firme",
+       "outs": [0, 1, 2],
+       "segments": ["embed-360p30-t0000", "embed-360p30-t0001", "embed-360p30-t0002"],
+       "reason": "Es la primera respuesta de la sesión y publica los 3 segmentos más antiguos de la alternativa: su borde queda 22,0 s por detrás del de la fuente (11 segmentos más nuevos sin publicar). Conserva EXT-X-START:TIME-OFFSET=0.000."
+      }
+     ],
+     "notes": [
+      "(a) frío: firme solo por el texto de §3.3. R3-04 no cubre esta cláusula y el informe no cuenta este paso. Comprobarla exige la lista de la alternativa (source y sourceEdge), que no está en la respuesta.",
+      "I8 (informativo): la respuesta se retiene 0,97 s, por debajo del presupuesto de 1,5 s."
+     ]
+    },
+    {
+     "step": 1,
+     "request": "b-site-360p30-01.m3u8",
+     "variant": "360p30",
+     "at": 4.89,
+     "previousSameVariant": 0,
+     "facts": {
+      "elapsedS": 0.07,
+      "mediaSequence": 3,
+      "outRange": [3, 6],
+      "segmentRange": ["embed-360p30-t0003", "embed-360p30-t0006"],
+      "discontinuitySequence": 0,
+      "discontinuityBeforeOut": null,
+      "cc": { "3-6": 0 },
+      "leftHead": { "outs": [0, 1, 2], "segments": ["embed-360p30-t0000", "embed-360p30-t0001", "embed-360p30-t0002"], "durationS": 6.0 },
+      "limitS": { "r304": 2.07, "targetDuration5": 5.07, "targetDuration6": 6.07 },
+      "edge": { "from": "2026-10-04T22:02:04.845Z", "to": "2026-10-04T22:02:12.845Z", "advanceS": 8.0 },
+      "source": "b-embed-360p30-00.m3u8, la misma captura que en el paso 0"
+     },
+     "violations": [
+      {
+       "invariant": "a",
+       "clause": "cabeza",
+       "confidence": "firme",
+       "requiredByPlan": "R3-04",
+       "outs": [0, 1, 2],
+       "segments": ["embed-360p30-t0000", "embed-360p30-t0001", "embed-360p30-t0002"],
+       "reason": "Salen por la cabeza 3 segmentos (6,0 s) 0,07 s después de haberse publicado. Con la holgura de R3-04 (un segmento, 2,0 s) el límite es 2,07 s.",
+       "withTargetDuration": "Con la redacción de §3.3 («una TARGETDURATION»): con 5 (la que declara la respuesta) el límite es 5,07 s y también es violación; con 6 es 6,07 s y se cumpliría por 0,07 s. R3-04 cierra esa duda."
+      },
+      {
+       "invariant": "a",
+       "clause": "borde",
+       "confidence": "depende",
+       "dependsOn": "La lectura de la segunda frase de I1. Como ritmo: 8,0 s de contenido en 0,07 s sin que ninguna fuente haya publicado nada nuevo; violación con TARGETDURATION 5 o 6.",
+       "outs": [3, 4, 5, 6],
+       "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006"],
+       "reason": "El borde publicado avanza 4 segmentos (8,0 s) en 0,07 s."
+      },
+      {
+       "invariant": "d-prima",
+       "clause": "ds-no-sube",
+       "confidence": "depende",
+       "dependsOn": "La lectura estricta de (d').",
+       "outs": [0, 3],
+       "segments": ["embed-360p30-t0000", "embed-360p30-t0003"],
+       "reason": "El out 0 sale con su DISCONTINUITY y la DS sigue en 0: el cc de los outs 0-2 era 1 y el de los outs 3-6 es 0."
+      }
+     ],
+     "notes": ["(e) según §3.3: se cumple (el out 3 sigue al out 2). Lo que el informe anota aquí como (e) está en playerCrossCheck."]
+    },
+    {
+     "step": 2,
+     "request": "b-site-720p60-00.m3u8",
+     "variant": "720p60",
+     "at": 5.18,
+     "previousSameVariant": null,
+     "facts": {
+      "elapsedSincePreviousResponseS": 0.29,
+      "mediaSequence": 3,
+      "outRange": [3, 6],
+      "segmentRange": ["embed-360p30-t0003", "embed-360p30-t0006"],
+      "discontinuitySequence": 0,
+      "discontinuityBeforeOut": null,
+      "cc": { "3-6": 0 },
+      "sameBodyAsStep": 1,
+      "sourcesOfThisVariantAvailable": "ninguna: la primera lista de la alternativa de 720p60 llega en t=5,24 s",
+      "edgeAt": "2026-10-04T22:02:12.845Z"
+     },
+     "violations": [
+      {
+       "invariant": "b",
+       "clause": "primera-respuesta",
+       "confidence": "firme",
+       "outs": [3, 4, 5, 6],
+       "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006"],
+       "reason": "La primera respuesta de 720p60 no usa ninguna fuente de 720p60: sus 4 URIs son de la alternativa de 360p30, y hereda su ventana y su numeración (MEDIA-SEQUENCE 3). El cuerpo es idéntico al del paso 1."
+      },
+      {
+       "invariant": "c",
+       "clause": "uri-ajena",
+       "confidence": "firme",
+       "outs": [3, 4, 5, 6],
+       "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006"],
+       "reason": "La lista de 720p60 trae 4 URIs de segmento de 360p30 (4 de 4)."
+      }
+     ],
+     "notes": ["(a) frío, sin decidir: como en el escenario A, si «en frío» se entiende por variante, esta respuesta queda 14,0 s por detrás del borde de la fuente de 360p30. No se cuenta."]
+    },
+    {
+     "step": 3,
+     "request": "b-site-720p60-01.m3u8",
+     "variant": "720p60",
+     "at": 5.32,
+     "previousSameVariant": 2,
+     "facts": {
+      "elapsedS": 0.14,
+      "mediaSequence": 7,
+      "outRange": [7, 10],
+      "segmentRange": ["embed-720p60-t0007", "embed-720p60-t0010"],
+      "discontinuitySequence": 1,
+      "discontinuityBeforeOut": 7,
+      "cc": { "7-10": 2 },
+      "leftHead": { "outs": [3, 4, 5, 6], "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006"], "durationS": 8.0, "discontinuitiesAmongThem": 0 },
+      "limitS": { "r304": 2.14, "targetDuration5": 5.14, "targetDuration6": 6.14 },
+      "edge": { "from": "2026-10-04T22:02:12.845Z", "to": "2026-10-04T22:02:20.845Z", "advanceS": 8.0 },
+      "source": "b-embed-720p60-00.m3u8 (llegó en t=5,24 s; t0001..t0014)",
+      "sourceEdge": "2026-10-04T22:02:28.845Z",
+      "behindSourceEdgeS": 8.0
+     },
+     "violations": [
+      {
+       "invariant": "a",
+       "clause": "cabeza",
+       "confidence": "firme",
+       "requiredByPlan": "R3-04",
+       "outs": [3, 4, 5, 6],
+       "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006"],
+       "reason": "Salen por la cabeza 4 segmentos (8,0 s) en 0,14 s; el límite es 2,14 s con la holgura de R3-04 (5,14 s y 6,14 s con una TARGETDURATION de 5 y de 6)."
+      },
+      {
+       "invariant": "a",
+       "clause": "borde",
+       "confidence": "depende",
+       "dependsOn": "La lectura de la segunda frase de I1. Como ritmo, violación con TARGETDURATION 5 o 6.",
+       "outs": [7, 8, 9, 10],
+       "segments": ["embed-720p60-t0007", "embed-720p60-t0008", "embed-720p60-t0009", "embed-720p60-t0010"],
+       "reason": "El borde avanza 8,0 s de contenido en 0,14 s."
+      },
+      {
+       "invariant": "d-prima",
+       "clause": "ds-sube-sin-salida",
+       "confidence": "firme",
+       "outs": [3, 4, 5, 6, 7],
+       "segments": ["embed-360p30-t0003", "embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006", "embed-720p60-t0007"],
+       "reason": "La DISCONTINUITY-SEQUENCE pasa de 0 a 1 y ninguno de los 4 outs que salen (3-6) llevaba una DISCONTINUITY. El cc del out 7 es 2 y el del out 6 era 0."
+      },
+      {
+       "invariant": "b",
+       "clause": "estado-heredado",
+       "confidence": "depende",
+       "dependsOn": "Solo se comprueba con el contrafactual (las mismas peticiones sin los eventos de 360p30).",
+       "outs": [7],
+       "segments": ["embed-720p60-t0007"],
+       "reason": "La MEDIA-SEQUENCE 7 continúa el contador de 360p30 (3 + 4) y el contenido arranca en t0007, justo detrás del último publicado en 360p30 (t0006). El informe solo lo anota para el escenario A."
+      }
+     ],
+     "notes": ["(e) según §3.3: se cumple (t0007 sigue a t0006 y hay DISCONTINUITY declarada)."]
+    },
+    {
+     "step": 4,
+     "request": "b-site-720p60-02.m3u8",
+     "variant": "720p60",
+     "at": 5.78,
+     "previousSameVariant": 3,
+     "facts": {
+      "elapsedS": 0.46,
+      "mediaSequence": 11,
+      "outRange": [11, 14],
+      "segmentRange": ["embed-720p60-t0011", "embed-720p60-t0014"],
+      "discontinuitySequence": 1,
+      "discontinuityBeforeOut": null,
+      "cc": { "11-14": 1 },
+      "leftHead": { "outs": [7, 8, 9, 10], "segments": ["embed-720p60-t0007", "embed-720p60-t0008", "embed-720p60-t0009", "embed-720p60-t0010"], "durationS": 8.0, "discontinuitiesAmongThem": 1 },
+      "limitS": { "r304": 2.46, "targetDuration5": 5.46, "targetDuration6": 6.46 },
+      "edge": { "from": "2026-10-04T22:02:20.845Z", "to": "2026-10-04T22:02:28.845Z", "advanceS": 8.0 },
+      "source": "b-embed-720p60-00.m3u8, la misma captura que en el paso 3: no llega otra lista de la alternativa hasta t=7,54 s",
+      "sourceEdge": "2026-10-04T22:02:28.845Z",
+      "behindSourceEdgeS": 0
+     },
+     "violations": [
+      {
+       "invariant": "a",
+       "clause": "cabeza",
+       "confidence": "firme",
+       "requiredByPlan": "R3-04",
+       "outs": [7, 8, 9, 10],
+       "segments": ["embed-720p60-t0007", "embed-720p60-t0008", "embed-720p60-t0009", "embed-720p60-t0010"],
+       "reason": "Salen por la cabeza 4 segmentos (8,0 s) en 0,46 s; el límite es 2,46 s con la holgura de R3-04 (5,46 s y 6,46 s con una TARGETDURATION de 5 y de 6)."
+      },
+      {
+       "invariant": "a",
+       "clause": "borde",
+       "confidence": "depende",
+       "dependsOn": "La lectura de la segunda frase de I1. Como ritmo, violación con TARGETDURATION 5 o 6.",
+       "outs": [11, 12, 13, 14],
+       "segments": ["embed-720p60-t0011", "embed-720p60-t0012", "embed-720p60-t0013", "embed-720p60-t0014"],
+       "reason": "El borde avanza 8,0 s de contenido en 0,46 s, con la misma lista de la alternativa que en el paso anterior, y alcanza el borde de la fuente."
+      },
+      {
+       "invariant": "d-prima",
+       "clause": "ds-no-sube",
+       "confidence": "depende",
+       "dependsOn": "La lectura estricta de (d').",
+       "outs": [7, 10, 11],
+       "segments": ["embed-720p60-t0007", "embed-720p60-t0010", "embed-720p60-t0011"],
+       "reason": "El out 7 sale con su DISCONTINUITY y la DS sigue en 1: el cc del out 10 era 2 y el del out 11 es 1."
+      }
+     ],
+     "notes": ["(e) según §3.3: se cumple (t0011 sigue a t0010). Lo que el informe anota aquí como (e) está en playerCrossCheck."]
+    },
+    {
+     "step": 5,
+     "request": "b-site-720p60-03.m3u8",
+     "variant": "720p60",
+     "at": 6.44,
+     "previousSameVariant": 4,
+     "facts": {
+      "elapsedS": 0.66,
+      "mediaSequence": 10,
+      "previousMediaSequence": 11,
+      "outRange": [10, 14],
+      "segmentRange": ["embed-720p60-t0010", "embed-720p60-t0014"],
+      "discontinuitySequence": 1,
+      "discontinuityBeforeOut": null,
+      "cc": { "10-14": 1 },
+      "leftHead": { "outs": [], "durationS": 0 },
+      "edge": { "advanceS": 0 },
+      "why": "La lista site pasa de 4 a 5 segmentos y la alternativa en caché no trae nada nuevo: la ventana se rellena hacia atrás con el t0010, que ya había salido."
+     },
+     "violations": [
+      {
+       "invariant": "d",
+       "clause": "monotonia",
+       "confidence": "firme",
+       "outs": [10, 11],
+       "segments": ["embed-720p60-t0010", "embed-720p60-t0011"],
+       "reason": "La MEDIA-SEQUENCE baja de 11 a 10."
+      },
+      {
+       "invariant": "d",
+       "clause": "vuelve",
+       "confidence": "firme",
+       "outs": [10],
+       "segments": ["embed-720p60-t0010"],
+       "reason": "El out 10 (t0010), que salió de la ventana en el paso 4, vuelve a estar en ella."
+      },
+      {
+       "invariant": "d-prima",
+       "clause": "cc-cambia",
+       "confidence": "depende",
+       "dependsOn": "El texto dice «mientras siga en la ventana» y el out 10 no ha seguido: salió y volvió. Es consecuencia de la violación de (d).",
+       "outs": [10],
+       "segments": ["embed-720p60-t0010"],
+       "reason": "El out 10 vuelve con cc 1; en el paso 3 tenía cc 2."
+      }
+     ],
+     "notes": [
+      "La correspondencia entre out y contenido no cambia: el out 10 sigue siendo t0010 y los outs 11-14, los mismos. Lo que falla es la monotonía.",
+      "(a): no sale nada y el borde no avanza."
+     ]
+    },
+    {
+     "step": 6,
+     "request": "b-site-720p60-04.m3u8",
+     "variant": "720p60",
+     "at": 6.61,
+     "previousSameVariant": 5,
+     "facts": { "elapsedS": 0.17, "mediaSequence": 10, "outRange": [10, 14], "discontinuitySequence": 1, "discontinuityBeforeOut": null, "cc": { "10-14": 1 }, "sameBodyAsStep": 5, "highestMediaSequenceSeen": 11 },
+     "violations": [
+      {
+       "invariant": "d",
+       "clause": "vuelve",
+       "confidence": "depende",
+       "dependsOn": "Si (d) se cuenta por estado (el out 10 sigue en la ventana tras haber salido, y la MEDIA-SEQUENCE, 10, sigue por debajo de la máxima publicada, 11) o solo como evento frente a la respuesta anterior. Frente a la respuesta anterior no cambia nada.",
+       "outs": [10],
+       "segments": ["embed-720p60-t0010"],
+       "reason": "Persiste el estado del paso 5."
+      }
+     ]
+    },
+    {
+     "step": 7,
+     "request": "b-site-720p60-05.m3u8",
+     "variant": "720p60",
+     "at": 6.75,
+     "previousSameVariant": 6,
+     "facts": { "elapsedS": 0.14, "mediaSequence": 10, "outRange": [10, 14], "discontinuitySequence": 1, "discontinuityBeforeOut": null, "cc": { "10-14": 1 }, "sameBodyAsStep": 5, "highestMediaSequenceSeen": 11 },
+     "violations": [
+      {
+       "invariant": "d",
+       "clause": "vuelve",
+       "confidence": "depende",
+       "dependsOn": "Estado o evento, como en el paso 6.",
+       "outs": [10],
+       "segments": ["embed-720p60-t0010"],
+       "reason": "Persiste el estado del paso 5."
+      }
+     ]
+    },
+    {
+     "step": 8,
+     "request": "b-site-720p60-06.m3u8",
+     "variant": "720p60",
+     "at": 7.36,
+     "previousSameVariant": 7,
+     "facts": { "elapsedS": 0.61, "mediaSequence": 10, "outRange": [10, 14], "discontinuitySequence": 1, "discontinuityBeforeOut": null, "cc": { "10-14": 1 }, "sameBodyAsStep": 5, "highestMediaSequenceSeen": 11 },
+     "violations": [
+      {
+       "invariant": "d",
+       "clause": "vuelve",
+       "confidence": "depende",
+       "dependsOn": "Estado o evento, como en el paso 6.",
+       "outs": [10],
+       "segments": ["embed-720p60-t0010"],
+       "reason": "Persiste el estado del paso 5."
+      }
+     ]
+    }
+   ],
+   "notViolated": [
+    "(e) según §3.3: lo publicado es contiguo o se solapa en todas las transiciones.",
+    "(c'): no aplica (TS).",
+    "I7: las 9 respuestas solo traen segmentos de la alternativa con título live; ningún DATERANGE, PREFETCH ni MAP, y ninguna etiqueta colgando."
+   ],
+   "playerCrossCheck": {
+    "source": "observedPlayer.downloads de manifest.json (descargas reales de la sesión).",
+    "lostBeforeDownload": [
+     { "step": 1, "outs": [1, 2], "segments": ["embed-360p30-t0001", "embed-360p30-t0002"], "durationS": 4.0, "publishedForS": 0.07, "downloadedOfThoseLeaving": "out 0 (t0000), en t=4,83 s" },
+     { "step": 3, "outs": [4, 5, 6], "segments": ["embed-360p30-t0004", "embed-360p30-t0005", "embed-360p30-t0006"], "durationS": 6.0, "publishedForS": 0.43, "publishedForInThisVariantS": 0.14, "downloadedOfThoseLeaving": "out 3 (t0003 de 360p30), en t=5,19 s y a través de la lista de 720p60" },
+     { "step": 4, "outs": [8, 9, 10], "segments": ["embed-720p60-t0008", "embed-720p60-t0009", "embed-720p60-t0010"], "durationS": 6.0, "publishedForS": 0.46, "downloadedOfThoseLeaving": "out 7 (t0007), en t=5,33 s" }
+    ],
+    "returnedNotDownloaded": [{ "step": 5, "outs": [10], "segments": ["embed-720p60-t0010"], "note": "Vuelve a la ventana, pero el reproductor ya había descargado el out 11 (t=5,79 s) y sigue con el 12, el 13 y el 14." }],
+    "total": { "segments": 8, "durationS": 16.0 },
+    "whatThePlayerGot": "t0000 (360p30), hueco de 4 s, t0003 (360p30, servido en la lista de 720p60), hueco de 6 s, t0007 (720p60), hueco de 6 s, t0011 a t0014."
+   }
+  }
+ ],
+ "otherInvariants": {
+  "note": "I6 e I8 a I12 de §3.3 no están entre lo que el verificador del evaluador calcula sobre las respuestas (F3-02: (a)-(e), (c'), (d') e I7) y no tienen entrada en summary ni en expectedWithDefaults. Aquí se dice, leído a mano como el resto, qué se puede afirmar de cada uno con estas salidas, para que su ausencia no se lea como «sin violación».",
+  "statusValues": {
+   "sin-violacion": "Se puede evaluar con los datos que dice evaluableWith y no se viola en ningún paso.",
+   "fuera-de-las-respuestas": "No se ve en los cuerpos; con los datos que dice evaluableWith sí se puede leer, y reading dice qué sale.",
+   "no-se-ejercita": "La condición del invariante no se da en ningún paso.",
+   "no-evaluable": "Estas salidas no permiten decidirlo."
+  },
+  "rows": [
+   {
+    "invariant": "I6",
+    "text": "I6 (f) Observabilidad. Cada violación incrementa un contador del diagnóstico.",
+    "status": "fuera-de-las-respuestas",
+    "evaluableWith": "counters de legacy-golden.json (lo que el código heredado volcó tras cada respuesta).",
+    "reading": "Incumplido. El heredado no tiene ningún contador de violaciones: los seis que vuelca (adsBlocked, backupHits, backupMisses, segmentsReplaced, segmentsRemoved y failOpen) no registran ninguna de las violaciones firmes, y failOpen es 0 en las 19 respuestas. Es la fila f del informe.",
+    "stepsWithFirmViolationUncounted": { "A": [0, 1, 2, 3, 4], "B": [0, 1, 2, 3, 4, 5] }
+   },
+   {
+    "invariant": "I8",
+    "text": "I8 Toda espera está acotada por un presupuesto único por pausa (1,5 s, compartido por todas las variantes; §4.6).",
+    "status": "sin-violacion",
+    "evaluableWith": "t y at de legacy-golden.json (y tapAt en A).",
+    "reading": "La única espera es la de la primera respuesta: 0,97 s en A (0,98 s según el tap) y 0,97 s en B, por debajo de 1,5 s. Las otras 17 respuestas salen en el instante en que llega su lista site (at = t); en el tap de A, entre 0,00 y 0,04 s después, que es latencia y no espera. Lo que estas salidas no dicen es si la espera estaba acotada: el heredado no tiene presupuesto por pausa.",
+    "facts": { "budgetS": 1.5, "A": { "step": 0, "waitS": 0.97, "tapWaitS": 0.98 }, "B": { "step": 0, "waitS": 0.97 } }
+   },
+   {
+    "invariant": "I9",
+    "text": "I9 Ante la duda, el anuncio se ve con numeración coherente; nunca se congela a propósito.",
+    "status": "no-evaluable",
+    "reading": "Es una regla de decisión, no una propiedad que se lea en una lista. Lo observable: en el paso 2 de A y de B el heredado, sin alternativa para 720p60, ni deja pasar la lista site ni espera, sino que repite la última ventana publicada (action hold; el cuerpo es el del paso 1) hasta la respuesta siguiente, 0,29 s después en A y 0,14 s en B. En ningún paso entrega la lista con el anuncio. Si esa repetición cuenta como congelar a propósito lo decide quien defina la comprobación; aquí no se cuenta.",
+    "facts": { "holdSteps": { "A": [2], "B": [2] }, "holdLastsS": { "A": 0.29, "B": 0.14 } }
+   },
+   {
+    "invariant": "I10",
+    "text": "I10 Si la salida es idéntica a la entrada, se devuelve la Response original.",
+    "status": "no-se-ejercita",
+    "reading": "Las 19 listas site pedidas son todo anuncio (ningún segmento con título live) y las 19 respuestas solo traen segmentos de la alternativa: la salida nunca es idéntica a la entrada. Además, devolver la Response original es identidad de objeto y no se ve en un cuerpo."
+   },
+   {
+    "invariant": "I11",
+    "text": "I11 Nunca se mezclan familias de códec (avc, hevc y av1) en una lista.",
+    "status": "sin-violacion",
+    "evaluableWith": "CODECS de las cuatro maestras de la carpeta (master-site, master-embed, b-master-site y b-master-embed).",
+    "reading": "360p30 y 720p60 son avc1.4D401F en las cuatro maestras. La mezcla de variantes del paso 2 (URIs de 360p30 en la lista de 720p60) viola (b) y (c), pero no mezcla familias. Las listas de medios son TS y no declaran el códec: sin la maestra no se puede comprobar."
+   },
+   {
+    "invariant": "I12",
+    "text": "I12 En el mundo MAIN solo existe la envoltura de Worker, que entrega los canales privados; sin hooks de red ni nada expuesto en window.",
+    "status": "no-evaluable",
+    "reading": "Es una propiedad de lo que la extensión instala en la página. Estas salidas son las respuestas dentro del worker y no dicen nada de ella."
+   }
+  ]
+ },
+ "reportComparison": {
+  "report": ", §3 (tabla «Invariantes que se violan», filas a-e). El informe es anterior al plan: sus definiciones de (a) y (e) no son las de §3.3 y no evalúa (d') ni I7.",
+  "rows": [
+   {
+    "invariant": "a",
+    "report": "A pasos 1 y 3; B pasos 1, 3 y 4.",
+    "byHand": "Los mismos, y además el paso 0 de A y de B por la cláusula de frío.",
+    "agrees": false,
+    "discrepancy": "El paso 0 publica los 3 segmentos más antiguos de la alternativa, 22,4 s (A) y 22,0 s (B) por detrás de su borde. El texto de I1 lo prohíbe de forma expresa y el propio informe lo describe en su §2, pero su tabla no lo cuenta como violación de (a).",
+    "caveat": "Los cinco pasos del informe son firmes por la cláusula de la cabeza con la holgura de R3-04 (un segmento, 2,0 s), y R3-04 exige detectarlos todos. La tabla del informe dice «+1 TARGETDURATION», pero sus scripts ya usaban una tolerancia de un segmento (2,1 s). Con la redacción de §3.3 y una TARGETDURATION de 6 (la de la alternativa), el paso 1 se cumpliría por 0,07 s: esa holgura ya no vale para la cabeza. El paso 0 no lo exige R3-04: es firme solo por la cláusula de frío de §3.3."
+   },
+   {
+    "invariant": "b",
+    "report": "A paso 2 (y paso 3 por lastPdt); B paso 2.",
+    "byHand": "Paso 2 en A y en B (firme). Paso 3 en A y en B como estado heredado, que solo se comprueba con el contrafactual.",
+    "agrees": true,
+    "discrepancy": "Ninguna de fondo. El informe anota el paso 3 solo en A; en B el mecanismo y las cifras son los mismos (MEDIA-SEQUENCE 7 = 3 + 4, arranque en t0007)."
+   },
+   {
+    "invariant": "c",
+    "report": "A paso 2; B paso 2.",
+    "byHand": "A paso 2 (5 URIs de 360p30 en la lista de 720p60); B paso 2 (4 URIs).",
+    "agrees": true,
+    "discrepancy": null
+   },
+   {
+    "invariant": "d",
+    "report": "B paso 5 (11 a 10). A no lo viola.",
+    "byHand": "B paso 5 (MEDIA-SEQUENCE 11 a 10 y el out 10 vuelve). A no lo viola. Los pasos 6 a 8 de B mantienen ese estado sin ningún cambio nuevo.",
+    "agrees": true,
+    "discrepancy": null
+   },
+   {
+    "invariant": "d-prima",
+    "report": "No lo evalúa.",
+    "byHand": "A pasos 3 y 4; B paso 3 (firmes). Con la lectura estricta, también A paso 1 y B pasos 1 y 4.",
+    "agrees": null,
+    "discrepancy": "Con (d') el escenario A sí viola I4, en contra del «A no lo viola» que el informe dice de (d)."
+   },
+   {
+    "invariant": "e",
+    "report": "A pasos 1 y 3; B pasos 1, 3 y 4; t1-t2 en las 7 sesiones con pre-roll.",
+    "byHand": "Con el texto de §3.3 (contenido publicado contiguo entre respuestas), ninguna violación en A ni en B. Con la definición del informe (nada sale antes de que el reproductor pueda pedirlo), los mismos pasos y los mismos segmentos que da el informe: están en playerCrossCheck.",
+    "agrees": false,
+    "discrepancy": "Es de definición, no de datos. En esos pasos lo publicado es contiguo (el out siguiente continúa al anterior y, en el cambio de variante, con DISCONTINUITY declarada); lo que falla es que los segmentos salen de la ventana sin haberse descargado, que en el plan es la cláusula de la cabeza de (a) y la métrica lost_before_download de §6.6, no I5."
+   }
+  ]
+ }
+}

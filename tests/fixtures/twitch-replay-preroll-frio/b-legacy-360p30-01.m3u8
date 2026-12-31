@@ -1,0 +1,30 @@
+# Salida dorada (analista-red, Fase 3, 2026-10-11). NO es una captura: es el cuerpo que el código heredado (src/worker/payload.js del worktree,
+# sin modificar) entrega al reproductor cuando recibe, en orden y con sus instantes, los eventos de este escenario (manifest.json).
+# Ese payload.js solo difiere del de la etiqueta v1.0.0-legacy en cómo se escribe una constante (el centinela de canal desconocido, commit
+# e73bb84), sin efecto en estos escenarios; src/core es idéntico al de la etiqueta. Su sha256 está en legacy-golden.json (method.codeSha256).
+# Obtenida sin red, ejecutando ese código con el arnés de replay del 10 de octubre (copia de eval/raw/20261010-replay-midroll/harness.mjs, carpeta
+# sin versionar: self falso, reloj virtual y red simulada), no con la imitación del 4 de octubre, que no ejecuta payload.js. Solo contiene datos de
+# los fixtures ya saneados de esta carpeta: la cabecera de la lista site pedida y los segmentos de la alternativa embed en caché.
+# Las líneas que empiezan por "# " no son HLS: quitarlas antes de parsear. Lo que queda es el cuerpo exacto, byte a byte (sha256 en legacy-golden.json).
+# Escenario B (sesión que nunca arranca; sin tap): sin cuerpo real con el que compararlo. Ver las comprobaciones en legacy-golden.json.
+# Paso 1: respuesta a b-site-360p30-01.m3u8 (360p30), pedida en t=+4.89 s y entregada en t=+4.89 s: MEDIA-SEQUENCE 3, DISCONTINUITY-SEQUENCE 0, 4 segmentos (embed-360p30-t0003..t0006), sin DISCONTINUITY.
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:5
+#EXT-X-TWITCH-ELAPSED-SECS:3626.533
+#EXT-X-TWITCH-TOTAL-SECS:3634.541
+#EXT-X-START:TIME-OFFSET=0.000
+#EXT-X-MEDIA-SEQUENCE:3
+#EXT-X-DISCONTINUITY-SEQUENCE:0
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:02:04.845Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-360p30-t0003.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:02:06.845Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-360p30-t0004.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:02:08.845Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-360p30-t0005.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:02:10.845Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-360p30-t0006.ts

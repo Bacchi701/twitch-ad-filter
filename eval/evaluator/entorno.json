@@ -1,0 +1,13 @@
+{
+  "$comentario": "Nivel de aislamiento aprobado para las sesiones del navegador de pruebas con UA normal. Lo lee eval/evaluator/launcher.mjs, que se niega a usar el UA normal si este archivo falta, no se entiende o pide un nivel que no está implementado. Cambiarlo es decisión de quien mantiene el proyecto.",
+  "aislamiento": {
+    "nivel": "c",
+    "aprobadoPor": "mantenedor",
+    "fecha": "2026-10-10",
+    "descripcion": "Mínimo: el mismo usuario de Windows, con el sandbox de Chrome activo, Chrome for Testing de la última versión estable (comprobada al arrancar), un perfil temporal por sesión y los dominios de pujas de terceros bloqueados (la lista se rellena tras la comprobación previa 9 del plan).",
+    "nivelesNoImplementados": {
+      "a": "Windows Sandbox",
+      "b": "Un usuario de Windows sin privilegios y sin escritura en el repositorio"
+    }
+  }
+}

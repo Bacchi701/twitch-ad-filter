@@ -1,0 +1,64 @@
+# Fixture saneado (analista-red, Fase 3). Captura real de Twitch del 2026-10-04 (UTC), de la Fase 1b: sondeo sin navegador ni Client-Integrity,
+# GQL PlaybackAccessToken -> usher /api/v2/channel/hls/ -> lista de medios de la variante 1080p60 (misma STABLE-VARIANT-ID en site y embed).
+# Valores sensibles sustituidos (ceros, REDACTED); mismo segmento real = mismo nombre ficticio en toda la serie (site y embed no comparten nombres); tiempo en directo y secuencias globales desplazados con un único delta por serie.
+# Se conservan etiquetas, clases, DATERANGE, duraciones, PDT y títulos de EXTINF. MEDIA-SEQUENCE: en site-NNN es la de la sesión, sin desplazar; en embed-NNN es la secuencia global desplazada con el delta de la serie (valor ficticio), igual que LIVE-SEQUENCE.
+# Serie: MID-ROLL SSAI de 4 pods (ROLL-TYPE=MIDROLL), COMPLETO y sondeo a sondeo, canal ES, TS/H.264, con una DISCONTINUITY PROPIA de la alternativa en plena pausa
+# (embed-058..061: un segmento de 0,075 s y, tras él, #EXT-X-DISCONTINUITY) y con DESFASE de PDT entre fuentes de más de 2 s (site va 2,898 s por detrás de embed al entrar y 3,958 s al volver).
+# site-079..080 directo previo; 081..113 pausa; 114 colapso de la ventana; 115..116 directo (fin de la captura). embed-042..067: sesión embed del mismo canal en el mismo intervalo (limpia).
+# Casos de D-07 del plan y cifras, en LEEME.md.
+# embed sondeo 44 (t=+362.4 s desde la apertura de la sesión site): MEDIA-SEQUENCE=5189 (desplazada, valor ficticio), títulos L×14.
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:6
+#EXT-X-MEDIA-SEQUENCE:5189
+#EXT-X-TWITCH-LIVE-SEQUENCE:5189
+#EXT-X-TWITCH-ELAPSED-SECS:3620.550
+#EXT-X-TWITCH-TOTAL-SECS:3652.550
+#EXT-X-DATERANGE:ID="playlist-creation-1791151584",CLASS="timestamp",START-DATE="2026-10-04T22:06:24.713Z",END-ON-NEXT=YES,X-SERVER-TIME="1791151584.71"
+#EXT-X-DATERANGE:ID="playlist-session-1791151584",CLASS="twitch-session",START-DATE="2026-10-04T22:06:24.713Z",END-ON-NEXT=YES,X-TV-TWITCH-SESSIONID="0000000000000000000"
+#EXT-X-DATERANGE:ID="source-1791151555",CLASS="twitch-stream-source",START-DATE="2026-10-04T22:05:55.900Z",END-ON-NEXT=YES,X-TV-TWITCH-STREAM-SOURCE="live"
+#EXT-X-DATERANGE:ID="trigger-1791151555",CLASS="twitch-trigger",START-DATE="2026-10-04T22:05:55.900Z",END-ON-NEXT=YES,X-TV-TWITCH-TRIGGER-URL="https://pop00.playlist.ttvnw.net/trigger/REDACTED"
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:11:55.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0010.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:11:57.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0011.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:11:59.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0012.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:12:01.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0013.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:12:03.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0014.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:12:05.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0015.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:12:07.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0016.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:12:09.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0017.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:12:11.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0018.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:12:13.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0019.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:12:15.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0020.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:12:17.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0021.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:12:19.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0022.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-10-04T22:12:21.900Z
+#EXTINF:2.000,live
+https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0023.ts
+#EXT-X-TWITCH-PREFETCH:https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0024.ts
+#EXT-X-TWITCH-PREFETCH:https://000000000000.j.cloudfront.hls.ttvnw.net/v1/segment/REDACTED-embed-seg0025.ts

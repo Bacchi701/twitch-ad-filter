@@ -1,0 +1,641 @@
+{
+ "esquema": 1,
+ "descripcion": "Etiquetas de verdad por entrada (segmentos y PREFETCH) de las listas HLS de tests/fixtures/. Datos, no código: campos, método y casos dudosos en LEEME.md.",
+ "carpeta": ".",
+ "listas": {
+  "twitch-master-usher-v2.m3u8": {
+   "tipo": "maestra",
+   "huella": "7ce8c4cdf19724fdb59a21c39f4232504d8bf4afc70fcf0db49b521ee8502af3",
+   "fuente": "site",
+   "variantes": ["720p60","480p30","360p30","160p30","audio_only","1080p60"],
+   "recuento": {"entradas":0,"segmentos":0,"prefetch":0,"anuncio":0,"contenido":0,"dudosas":0},
+   "notas": ["Lista maestra: no tiene segmentos ni PREFETCH, así que no hay nada que etiquetar."],
+   "entradas": []
+  },
+  "twitch-media-clean-live-fmp4.m3u8": {
+   "tipo": "medios",
+   "huella": "d308a85714b6fceb01c5507918d2a4363f2f10f227202f0b2de57ccebdc2597a",
+   "fuente": "popout",
+   "variante": "1080p60",
+   "varianteSegun": "captura cruda",
+   "contenedor": "fmp4",
+   "mediaSequence": 1800,
+   "recuento": {"entradas":15,"segmentos":15,"prefetch":0,"anuncio":0,"contenido":15,"dudosas":0,"resuelto":{"anuncio":0,"contenido":15,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×15",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [
+    {"clave":"REDACTED-init.mp4","antesDe":0,"etiqueta":"contenido","senales":{"fuente":"C","entradaSiguiente":"C"}}
+   ],
+   "externo": [
+    {"cita":"cabecera del fixture","dice":"lista limpia","cumple":true},
+    {"cita":":155","dice":"limpia en fMP4 (EXT-X-MAP, H.264)","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0.mp4","seq":1800,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg1.mp4","seq":1801,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg2.mp4","seq":1802,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg3.mp4","seq":1803,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg4.mp4","seq":1804,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg5.mp4","seq":1805,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg6.mp4","seq":1806,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-seg7.mp4","seq":1807,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-seg8.mp4","seq":1808,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-seg9.mp4","seq":1809,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-seg10.mp4","seq":1810,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-seg11.mp4","seq":1811,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-seg12.mp4","seq":1812,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-seg13.mp4","seq":1813,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":14,"tipo":"segmento","clave":"REDACTED-seg14.mp4","seq":1814,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}}
+   ]
+  },
+  "twitch-media-clean-live-ll-prefetch-fmp4.m3u8": {
+   "tipo": "medios",
+   "huella": "be3c6fad25d2f6e2687729f4df52b634a4fdc25d861752cf0f8f30c77f275d08",
+   "fuente": "embed",
+   "variante": "720p60",
+   "varianteSegun": "cabecera",
+   "contenedor": "fmp4",
+   "mediaSequence": 1800,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [
+    {"clave":"REDACTED-init.mp4","antesDe":0,"etiqueta":"contenido","senales":{"fuente":"C","entradaSiguiente":"C"}}
+   ],
+   "externo": [
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"lista limpia","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos 'live' y 2 #EXT-X-TWITCH-PREFETCH al final»","cumple":true},
+    {"cita":":285","dice":"14 segmentos live y 2 PREFETCH finales","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0.mp4","seq":1800,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg1.mp4","seq":1801,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg2.mp4","seq":1802,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg3.mp4","seq":1803,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg4.mp4","seq":1804,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg5.mp4","seq":1805,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg6.mp4","seq":1806,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-seg7.mp4","seq":1807,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-seg8.mp4","seq":1808,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-seg9.mp4","seq":1809,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-seg10.mp4","seq":1810,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-seg11.mp4","seq":1811,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-seg12.mp4","seq":1812,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-seg13.mp4","seq":1813,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-prefetch0.mp4","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-prefetch1.mp4","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C"}}
+   ]
+  },
+  "twitch-media-clean-live-ts.m3u8": {
+   "tipo": "medios",
+   "huella": "9d01c8d7f85e11b42af3da160bc8759aacfb4ef89f54f8cdcce307cada023f3f",
+   "fuente": "site",
+   "variante": "1080p60",
+   "varianteSegun": "cabecera",
+   "contenedor": "ts",
+   "mediaSequence": 1800,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"lista limpia","cumple":true},
+    {"cita":":151","dice":"limpia, TS, títulos live, con twitch-trigger","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0.ts","seq":1800,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg1.ts","seq":1801,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg2.ts","seq":1802,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg3.ts","seq":1803,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg4.ts","seq":1804,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg5.ts","seq":1805,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg6.ts","seq":1806,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-seg7.ts","seq":1807,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-seg8.ts","seq":1808,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-seg9.ts","seq":1809,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-seg10.ts","seq":1810,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-seg11.ts","seq":1811,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-seg12.ts","seq":1812,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-seg13.ts","seq":1813,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-prefetch0.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-prefetch1.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C"}}
+   ]
+  },
+  "twitch-media-embed-clean-during-preroll-ts.m3u8": {
+   "tipo": "medios",
+   "huella": "95cd6f77d825fdbf205f34ff6e55b2e2f3b18280521a6b154303e1d2d3c2f20e",
+   "fuente": "embed",
+   "variante": "1080p60",
+   "varianteSegun": "captura cruda",
+   "contenedor": "ts",
+   "mediaSequence": 1800,
+   "recuento": {"entradas":16,"segmentos":14,"prefetch":2,"anuncio":0,"contenido":16,"dudosas":0,"resuelto":{"anuncio":0,"contenido":16,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×14 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"lista limpia","cumple":true},
+    {"cita":":154","dice":"embed limpio en el mismo instante que el pre-roll de los demás tipos","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0.ts","seq":1800,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg1.ts","seq":1801,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg2.ts","seq":1802,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg3.ts","seq":1803,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg4.ts","seq":1804,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg5.ts","seq":1805,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg6.ts","seq":1806,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-seg7.ts","seq":1807,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-seg8.ts","seq":1808,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-seg9.ts","seq":1809,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-seg10.ts","seq":1810,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-seg11.ts","seq":1811,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-seg12.ts","seq":1812,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-seg13.ts","seq":1813,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-prefetch0.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-prefetch1.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","crudo":"C"}}
+   ]
+  },
+  "twitch-media-live-assignment-ts.m3u8": {
+   "tipo": "medios",
+   "huella": "d6d733e3cebd81dbec9b5b06cad473de23424937a030a59c0d84890200257d16",
+   "fuente": "site",
+   "variante": "1080p60",
+   "varianteSegun": "cabecera",
+   "contenedor": "ts",
+   "mediaSequence": 155,
+   "recuento": {"entradas":17,"segmentos":15,"prefetch":2,"anuncio":0,"contenido":17,"dudosas":0,"resuelto":{"anuncio":0,"contenido":17,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×15 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"lista limpia","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«No es anuncio»","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«títulos L×15»","cumple":true},
+    {"cita":":76","dice":"twitch-assignment aparece sobre segmentos live: no es anuncio","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-site-seg0000.ts","seq":155,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C","cabecera":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-site-seg0001.ts","seq":156,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","cabecera":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-site-seg0002.ts","seq":157,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","cabecera":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-site-seg0003.ts","seq":158,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C","cabecera":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-site-seg0004.ts","seq":159,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C","cabecera":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-site-seg0005.ts","seq":160,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","cabecera":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-site-seg0006.ts","seq":161,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","cabecera":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-site-seg0007.ts","seq":162,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C","cabecera":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-site-seg0008.ts","seq":163,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C","cabecera":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-site-seg0009.ts","seq":164,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","cabecera":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-site-seg0010.ts","seq":165,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","cabecera":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-site-seg0011.ts","seq":166,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","cabecera":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-site-seg0012.ts","seq":167,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C","cabecera":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-site-seg0013.ts","seq":168,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C","cabecera":"C"}},
+    {"i":14,"tipo":"segmento","clave":"REDACTED-site-seg0014.ts","seq":169,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C","cabecera":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-site-seg0015.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C"}},
+    {"i":16,"tipo":"prefetch","clave":"REDACTED-site-seg0016.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","crudo":"C"}}
+   ]
+  },
+  "twitch-media-midroll-announce-prefetch-fmp4.m3u8": {
+   "tipo": "medios",
+   "huella": "10dbc27591c6ed5004415e51e61e902f16fdd2e0f267ef440ab75429ceff4de8",
+   "fuente": "site",
+   "variante": "720p60",
+   "varianteSegun": "captura cruda",
+   "contenedor": "fmp4",
+   "mediaSequence": 1800,
+   "recuento": {"entradas":17,"segmentos":14,"prefetch":3,"anuncio":0,"contenido":15,"dudosas":2,"resuelto":{"anuncio":2,"contenido":15,"segmentosDeAnuncio":0,"prefetchDeAnuncio":2}},
+   "forma": "C×14 c×1 a×2",
+   "dudosas": [15,16],
+   "pausas": [
+    {
+     "desde": 15,
+     "hasta": 16,
+     "segmentos": 0,
+     "prefetch": 2,
+     "inicio": null,
+     "fin": null,
+     "duracionS": 0,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": true,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"MIDROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T22:04:22.943Z","fin":"2026-10-04T22:04:53.175Z","duracionS":30.232,"desde":15,"hasta":16,"segmentos":0,"prefetch":2}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [
+    {"clave":"REDACTED-init.mp4","antesDe":0,"etiqueta":"contenido","senales":{"fuente":"C","entradaSiguiente":"C"}},
+    {"clave":"REDACTED-init1.mp4","antesDe":15,"etiqueta":"anuncio","senales":{"fuente":"A","entradaSiguiente":"A"},"nota":"La entrada siguiente es dudosa: «entradaSiguiente» usa su propuesta."}
+   ],
+   "externo": [
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":122","dice":"PREFETCH tras cola de directo + DATERANGE twitch-stitched-ad + DISCONTINUITY: anuncio, 8 de 8","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«14 segmentos 'live' + 1 PREFETCH del directo y … 2 EXT-X-TWITCH-PREFETCH que ya son del anuncio. Ningún #EXTINF de anuncio todavía»","cumple":true},
+    {"cita":":170","dice":"el mid-roll anunciado llega con 2 PREFETCH que ya son del anuncio","cumple":true},
+    {"cita":"el diseño:110","dice":"A5: tras la PREFETCH de directo, stitched-ad, stream-source Amazon, cuartil, DISCONTINUITY, EXT-X-MAP del anuncio y 1-2 PREFETCH de anuncio","cumple":true}
+   ],
+   "notas": ["Anuncio anunciado: la pausa está declarada (stitched-ad con START-DATE posterior al último segmento) y todavía no tiene ningún segmento; solo PREFETCH y el EXT-X-MAP del anuncio.","2 entradas dudosas: «recuento.resuelto», «forma» y «pausas» usan su «propuesta»."],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0.mp4","seq":1800,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg1.mp4","seq":1801,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg2.mp4","seq":1802,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg3.mp4","seq":1803,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg4.mp4","seq":1804,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg5.mp4","seq":1805,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg6.mp4","seq":1806,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-seg7.mp4","seq":1807,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-seg8.mp4","seq":1808,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-seg9.mp4","seq":1809,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-seg10.mp4","seq":1810,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-seg11.mp4","seq":1811,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-seg12.mp4","seq":1812,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-seg13.mp4","seq":1813,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":14,"tipo":"prefetch","clave":"REDACTED-prefetch0.mp4","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C"}},
+    {"i":15,"tipo":"prefetch","clave":"REDACTED-prefetch1.mp4","seq":null,"etiqueta":"dudosa","propuesta":"anuncio","caso":"prefetch-de-anuncio-anunciado","senales":{"tituloPrevio":"C","fuente":"A","intervalo":"A","crudoSerie":"A"},"nota":"Entre el último segmento (live, [13]) y esta PREFETCH: stitched-ad + fuente=anuncio + cuartil + DISCONTINUITY + MAP. Hora estimada 22:04:22.943, dentro de [22:04:22.943, 22:04:53.175). No hay lista posterior en el fixture donde ver cómo llega. En la captura cruda sí: su ruta real llega como segmento Amazon (PDT 22:04:22.943) en las 51 listas site siguientes de la misma sesión. «crudo» no dice nada porque la ruta no se repite en otro instante."},
+    {"i":16,"tipo":"prefetch","clave":"REDACTED-prefetch2.mp4","seq":null,"etiqueta":"dudosa","propuesta":"anuncio","caso":"prefetch-de-anuncio-anunciado","senales":{"tituloPrevio":"C","fuente":"A","intervalo":"A","crudoSerie":"A"},"nota":"Entre el último segmento (live, [13]) y esta PREFETCH: stitched-ad + fuente=anuncio + cuartil + DISCONTINUITY + MAP. Hora estimada 22:04:24.943, dentro de [22:04:22.943, 22:04:53.175). No hay lista posterior en el fixture donde ver cómo llega. En la captura cruda sí: su ruta real llega como segmento Amazon (PDT 22:04:24.944) en las 51 listas site siguientes de la misma sesión. «crudo» no dice nada porque la ruta no se repite en otro instante."}
+   ]
+  },
+  "twitch-media-midroll-pod2-ad-to-live-ts.m3u8": {
+   "tipo": "medios",
+   "huella": "43ae5d9021c2fbae10f2cbe4877595c451c817a6f7c29bd1850c48931f61e08d",
+   "fuente": "site",
+   "variante": null,
+   "varianteSegun": null,
+   "contenedor": "ts",
+   "mediaSequence": 18,
+   "recuento": {"entradas":27,"segmentos":25,"prefetch":2,"anuncio":24,"contenido":3,"dudosas":0,"resuelto":{"anuncio":24,"contenido":3,"segmentosDeAnuncio":24,"prefetchDeAnuncio":0}},
+   "forma": "A×24 C×1 c×2",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 23,
+     "segmentos": 24,
+     "prefetch": 0,
+     "inicio": "2026-10-04T21:44:15.835Z",
+     "fin": "2026-10-04T21:45:01.316Z",
+     "duracionS": 45.481,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": true,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"MIDROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T21:44:15.835Z","fin":"2026-10-04T21:44:31.085Z","duracionS":15.25,"desde":0,"hasta":7,"segmentos":8,"prefetch":0},
+      {"tipo":"MIDROLL","posicion":1,"longitud":2,"inicio":"2026-10-04T21:44:31.085Z","fin":"2026-10-04T21:45:01.316Z","duracionS":30.231,"desde":8,"hasta":23,"segmentos":16,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«FIN DE MID-ROLL (pod de 2) y vuelta al directo … con EXT-X-TWITCH-PREFETCH del directo»","cumple":true}
+   ],
+   "notas": ["Variante: no consta. Ni la cabecera del fixture ni los metadatos de la captura la dicen."],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0.ts","seq":18,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg1.ts","seq":19,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg2.ts","seq":20,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg3.ts","seq":21,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg4.ts","seq":22,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg5.ts","seq":23,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg6.ts","seq":24,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-seg7.ts","seq":25,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-seg8.ts","seq":26,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-seg9.ts","seq":27,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-seg10.ts","seq":28,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-seg11.ts","seq":29,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-seg12.ts","seq":30,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-seg13.ts","seq":31,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":14,"tipo":"segmento","clave":"REDACTED-seg14.ts","seq":32,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":15,"tipo":"segmento","clave":"REDACTED-seg15.ts","seq":33,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":16,"tipo":"segmento","clave":"REDACTED-seg16.ts","seq":34,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":17,"tipo":"segmento","clave":"REDACTED-seg17.ts","seq":35,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":18,"tipo":"segmento","clave":"REDACTED-seg18.ts","seq":36,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":19,"tipo":"segmento","clave":"REDACTED-seg19.ts","seq":37,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":20,"tipo":"segmento","clave":"REDACTED-seg20.ts","seq":38,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":21,"tipo":"segmento","clave":"REDACTED-seg21.ts","seq":39,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":22,"tipo":"segmento","clave":"REDACTED-seg22.ts","seq":40,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":23,"tipo":"segmento","clave":"REDACTED-seg23.ts","seq":41,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":24,"tipo":"segmento","clave":"REDACTED-seg24.ts","seq":42,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":25,"tipo":"prefetch","clave":"REDACTED-prefetch0.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C"}},
+    {"i":26,"tipo":"prefetch","clave":"REDACTED-prefetch1.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C"}}
+   ]
+  },
+  "twitch-media-midroll-pod2-live-to-ad-ts.m3u8": {
+   "tipo": "medios",
+   "huella": "46b0e3fc45aa8b87a0e3dc729c2797da0308b8ae5a569780907de9c4e7bc3ac7",
+   "fuente": "site",
+   "variante": null,
+   "varianteSegun": null,
+   "contenedor": "ts",
+   "mediaSequence": 13,
+   "recuento": {"entradas":17,"segmentos":17,"prefetch":0,"anuncio":12,"contenido":5,"dudosas":0,"resuelto":{"anuncio":12,"contenido":5,"segmentosDeAnuncio":12,"prefetchDeAnuncio":0}},
+   "forma": "C×5 A×12",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 5,
+     "hasta": 16,
+     "segmentos": 12,
+     "prefetch": 0,
+     "inicio": "2026-10-04T21:44:15.835Z",
+     "fin": "2026-10-04T21:44:39.093Z",
+     "duracionS": 23.258,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"MIDROLL","posicion":0,"longitud":2,"inicio":"2026-10-04T21:44:15.835Z","fin":"2026-10-04T21:44:31.085Z","duracionS":15.25,"desde":5,"hasta":12,"segmentos":8,"prefetch":0},
+      {"tipo":"MIDROLL","posicion":1,"longitud":2,"inicio":"2026-10-04T21:44:31.085Z","fin":"2026-10-04T21:45:01.316Z","duracionS":30.231,"desde":13,"hasta":16,"segmentos":4,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«MID-ROLL con POD de 2 anuncios (POD-POSITION 0 y 1, ROLL-TYPE=MIDROLL, COMMERCIAL-ID) … segmentos 'live' seguidos de segmentos 'Amazon|<id>' tras DISCONTINUITY»","cumple":true}
+   ],
+   "notas": ["Variante: no consta. Ni la cabecera del fixture ni los metadatos de la captura la dicen."],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0.ts","seq":13,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg1.ts","seq":14,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg2.ts","seq":15,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg3.ts","seq":16,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg4.ts","seq":17,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg5.ts","seq":18,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg6.ts","seq":19,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-seg7.ts","seq":20,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-seg8.ts","seq":21,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-seg9.ts","seq":22,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":10,"tipo":"segmento","clave":"REDACTED-seg10.ts","seq":23,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":11,"tipo":"segmento","clave":"REDACTED-seg11.ts","seq":24,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":12,"tipo":"segmento","clave":"REDACTED-seg12.ts","seq":25,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":13,"tipo":"segmento","clave":"REDACTED-seg13.ts","seq":26,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":14,"tipo":"segmento","clave":"REDACTED-seg14.ts","seq":27,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":15,"tipo":"segmento","clave":"REDACTED-seg15.ts","seq":28,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":16,"tipo":"segmento","clave":"REDACTED-seg16.ts","seq":29,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}}
+   ]
+  },
+  "twitch-media-preroll-quartile-15s-ts.m3u8": {
+   "tipo": "medios",
+   "huella": "c0ad103dc5f73a95becd37aa902887722519fc43d2f5f1219f8ebad6969f18d8",
+   "fuente": "popout",
+   "variante": "1080p60",
+   "varianteSegun": "captura cruda",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":3,"segmentos":3,"prefetch":0,"anuncio":3,"contenido":0,"dudosas":0,"resuelto":{"anuncio":3,"contenido":0,"segmentosDeAnuncio":3,"prefetchDeAnuncio":0}},
+   "forma": "A×3",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 2,
+     "segmentos": 3,
+     "prefetch": 0,
+     "inicio": "2026-10-04T18:47:58.586Z",
+     "fin": "2026-10-04T18:48:04.591Z",
+     "duracionS": 6.006,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":1,"inicio":"2026-10-04T18:47:58.586Z","fin":"2026-10-04T18:48:13.836Z","duracionS":15.25,"desde":0,"hasta":2,"segmentos":3,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«pre-roll stitched de 15 s»","cumple":true},
+    {"cita":":153","dice":"pre-roll de 15 s con quartile 0 y 1","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg1.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg2.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}}
+   ]
+  },
+  "twitch-media-preroll-stitched-fmp4.m3u8": {
+   "tipo": "medios",
+   "huella": "40d721c06019260748ed25c3d347ab2d6a0b4fc531bff3b00593d0593855d51f",
+   "fuente": "site",
+   "variante": "1080p60",
+   "varianteSegun": "captura cruda",
+   "contenedor": "fmp4",
+   "mediaSequence": 0,
+   "recuento": {"entradas":3,"segmentos":3,"prefetch":0,"anuncio":3,"contenido":0,"dudosas":0,"resuelto":{"anuncio":3,"contenido":0,"segmentosDeAnuncio":3,"prefetchDeAnuncio":0}},
+   "forma": "A×3",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 2,
+     "segmentos": 3,
+     "prefetch": 0,
+     "inicio": "2026-10-04T18:49:13.764Z",
+     "fin": "2026-10-04T18:49:19.764Z",
+     "duracionS": 6,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":1,"inicio":"2026-10-04T18:49:13.764Z","fin":"2026-10-04T18:49:43.999Z","duracionS":30.235,"desde":0,"hasta":2,"segmentos":3,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [
+    {"clave":"REDACTED-init.mp4","antesDe":0,"etiqueta":"anuncio","senales":{"fuente":"A","entradaSiguiente":"A"}}
+   ],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«PRE-ROLL stitched en fMP4»","cumple":true},
+    {"cita":":156","dice":"pre-roll en fMP4","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0.mp4","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg1.mp4","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg2.mp4","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}}
+   ]
+  },
+  "twitch-media-preroll-stitched-ts.m3u8": {
+   "tipo": "medios",
+   "huella": "332186c1d7fa532e9ae7f71dcd7cba2921be8bb5d217371ab7f6e7801a9bb6f2",
+   "fuente": "site",
+   "variante": "1080p60",
+   "varianteSegun": "captura cruda",
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":4,"segmentos":4,"prefetch":0,"anuncio":4,"contenido":0,"dudosas":0,"resuelto":{"anuncio":4,"contenido":0,"segmentosDeAnuncio":4,"prefetchDeAnuncio":0}},
+   "forma": "A×4",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 3,
+     "segmentos": 4,
+     "prefetch": 0,
+     "inicio": "2026-10-04T18:47:52.586Z",
+     "fin": "2026-10-04T18:48:00.586Z",
+     "duracionS": 8,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":1,"inicio":"2026-10-04T18:47:52.586Z","fin":"2026-10-04T18:48:22.821Z","duracionS":30.235,"desde":0,"hasta":3,"segmentos":4,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«Lista solo de anuncio (4 segmentos, ningún título 'live')»","cumple":true},
+    {"cita":":152","dice":"pre-roll stitched de 30 s, TS","cumple":true}
+   ],
+   "notas": [],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg1.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg2.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg3.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}}
+   ]
+  },
+  "twitch-media-preroll-to-live-ts.m3u8": {
+   "tipo": "medios",
+   "huella": "59809c5ab6a6a15bf50a8ff3a887ee07f01c5babbbeb1ec73690cf6ce2dfe2bd",
+   "fuente": "site",
+   "variante": null,
+   "varianteSegun": null,
+   "contenedor": "ts",
+   "mediaSequence": 0,
+   "recuento": {"entradas":12,"segmentos":10,"prefetch":2,"anuncio":8,"contenido":3,"dudosas":1,"resuelto":{"anuncio":8,"contenido":4,"segmentosDeAnuncio":8,"prefetchDeAnuncio":0}},
+   "forma": "A×8 C×2 c×2",
+   "dudosas": [8],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 7,
+     "segmentos": 8,
+     "prefetch": 0,
+     "inicio": "2026-10-04T21:43:40.586Z",
+     "fin": "2026-10-04T21:43:55.835Z",
+     "duracionS": 15.25,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": true,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":1,"inicio":"2026-10-04T21:43:40.586Z","fin":"2026-10-04T21:43:55.836Z","duracionS":15.25,"desde":0,"hasta":7,"segmentos":8,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«FIN DE PRE-ROLL (15 s) y vuelta al directo»","cumple":true},
+    {"cita":":186","dice":"9 marcados frente a 8 reales: el detector marca como anuncio el primer segmento live tras el pre-roll","cumple":true},
+    {"cita":":49","dice":"es un falso positivo de 1 ms en el borde de un pod de 15,250 s","cumple":true},
+    {"cita":"el diseño:961","dice":"el detector nuevo tiene que dar 8 y no 9","cumple":true}
+   ],
+   "notas": ["Variante: no consta. Ni la cabecera del fixture ni los metadatos de la captura la dicen.","1 entrada dudosa: «recuento.resuelto», «forma» y «pausas» usan su «propuesta»."],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg1.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg2.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg3.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg4.ts","seq":4,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg5.ts","seq":5,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg6.ts","seq":6,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-seg7.ts","seq":7,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-seg8.ts","seq":8,"etiqueta":"dudosa","propuesta":"contenido","caso":"borde-1ms","senales":{"titulo":"C","fuente":"C","intervalo":"A"},"nota":"Empieza a las 21:43:55.835 y el stitched-ad declara [21:43:40.586, 21:43:55.836) (DURATION=15.250): solape de 1 ms sobre 2000. Título live; stream-source=live con START-DATE 21:43:55.835. Los segmentos del pod suman 15.250 s y por PDT el pod acaba a las 21:43:55.835."},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-seg9.ts","seq":9,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C"}},
+    {"i":10,"tipo":"prefetch","clave":"REDACTED-prefetch0.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C"}},
+    {"i":11,"tipo":"prefetch","clave":"REDACTED-prefetch1.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C"}}
+   ]
+  },
+  "twitch-preroll-real.m3u8": {
+   "tipo": "medios",
+   "huella": "d8ee11c2945ae9fc378abe085a80fd9574d663ebda9d3a854f99b73e2a7be0df",
+   "fuente": null,
+   "variante": null,
+   "varianteSegun": null,
+   "contenedor": "fmp4",
+   "mediaSequence": 0,
+   "recuento": {"entradas":4,"segmentos":4,"prefetch":0,"anuncio":4,"contenido":0,"dudosas":0,"resuelto":{"anuncio":4,"contenido":0,"segmentosDeAnuncio":4,"prefetchDeAnuncio":0}},
+   "forma": "A×4",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 0,
+     "hasta": 3,
+     "segmentos": 4,
+     "prefetch": 0,
+     "inicio": "2026-08-20T06:42:44.699Z",
+     "fin": "2026-08-20T06:42:52.699Z",
+     "duracionS": 8,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"PREROLL","posicion":0,"longitud":1,"inicio":"2026-08-20T06:42:44.699Z","fin":"2026-08-20T06:43:14.934Z","duracionS":30.235,"desde":0,"hasta":3,"segmentos":4,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [
+    {"clave":"REDACTED.mp4","antesDe":0,"etiqueta":"anuncio","senales":{"fuente":"A","entradaSiguiente":"A"}}
+   ],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true}
+   ],
+   "notas": ["Variante: no consta. Ni la cabecera del fixture ni los metadatos de la captura la dicen.","Fuente (playerType): no consta. El fixture no tiene cabecera y su captura de origen no la registra.","Contenedor: hay EXT-X-MAP (fMP4), pero el saneado dejó los nombres de segmento acabados en .ts."],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"seg0.ts","seq":0,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":1,"tipo":"segmento","clave":"seg1.ts","seq":1,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":2,"tipo":"segmento","clave":"seg2.ts","seq":2,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}},
+    {"i":3,"tipo":"segmento","clave":"seg3.ts","seq":3,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A"}}
+   ]
+  }
+ }
+}

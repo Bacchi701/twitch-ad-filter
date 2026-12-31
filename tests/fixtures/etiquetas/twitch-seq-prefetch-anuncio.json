@@ -1,0 +1,209 @@
+{
+ "esquema": 1,
+ "descripcion": "Etiquetas de verdad por entrada (segmentos y PREFETCH) de las listas HLS de tests/fixtures/. Datos, no código: campos, método y casos dudosos en LEEME.md.",
+ "carpeta": "twitch-seq-prefetch-anuncio",
+ "listas": {
+  "embed-00.m3u8": {
+   "tipo": "medios",
+   "huella": "00414bcc46c97924fc8fa94ac13c2d0de930652da680720b02b16c368f48a007",
+   "fuente": "embed",
+   "variante": "1080p60",
+   "varianteSegun": "captura cruda",
+   "contenedor": "ts",
+   "mediaSequence": 13552,
+   "mismaCapturaQue": ["twitch-seq-midroll-anunciado/embed-018.m3u8"],
+   "recuento": {"entradas":9,"segmentos":7,"prefetch":2,"anuncio":0,"contenido":9,"dudosas":0,"resuelto":{"anuncio":0,"contenido":9,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×7 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":26","dice":"embed siempre limpia: 0 marcadores en 2.057 listas (captura de mid-rolls)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«embed limpio»","cumple":true}
+   ],
+   "notas": ["Es la misma lista capturada que twitch-seq-midroll-anunciado/embed-018.m3u8 (saneada dos veces, con otros nombres y otro desplazamiento): no son dos casos distintos."],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0000.ts","seq":13552,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg0001.ts","seq":13553,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg0002.ts","seq":13554,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg0003.ts","seq":13555,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg0004.ts","seq":13556,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg0005.ts","seq":13557,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg0006.ts","seq":13558,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":7,"tipo":"prefetch","clave":"REDACTED-seg0007.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":8,"tipo":"prefetch","clave":"REDACTED-seg0008.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}}
+   ]
+  },
+  "embed-01.m3u8": {
+   "tipo": "medios",
+   "huella": "38a39e1bb132bedc85764828190259ce55d0796db8b25189a9a1109a05cadb94",
+   "fuente": "embed",
+   "variante": "1080p60",
+   "varianteSegun": "captura cruda",
+   "contenedor": "ts",
+   "mediaSequence": 13555,
+   "mismaCapturaQue": ["twitch-seq-midroll-anunciado/embed-019.m3u8"],
+   "recuento": {"entradas":9,"segmentos":7,"prefetch":2,"anuncio":0,"contenido":9,"dudosas":0,"resuelto":{"anuncio":0,"contenido":9,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×7 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":26","dice":"embed siempre limpia: 0 marcadores en 2.057 listas (captura de mid-rolls)","cumple":true},
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«embed limpio»","cumple":true}
+   ],
+   "notas": ["Es la misma lista capturada que twitch-seq-midroll-anunciado/embed-019.m3u8 (saneada dos veces, con otros nombres y otro desplazamiento): no son dos casos distintos."],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0003.ts","seq":13555,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg0004.ts","seq":13556,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg0005.ts","seq":13557,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg0006.ts","seq":13558,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg0007.ts","seq":13559,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg0008.ts","seq":13560,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg0012.ts","seq":13561,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":7,"tipo":"prefetch","clave":"REDACTED-seg0013.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","crudo":"C"}},
+    {"i":8,"tipo":"prefetch","clave":"REDACTED-seg0014.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","crudo":"C"}}
+   ]
+  },
+  "site-00.m3u8": {
+   "tipo": "medios",
+   "huella": "5f9bf077b7d8e4aadda15fee9a8220ab67060bf1d4c6fb8cbe31a6abb770e607",
+   "fuente": "site",
+   "variante": "1080p60",
+   "varianteSegun": "captura cruda",
+   "contenedor": "ts",
+   "mediaSequence": 13552,
+   "mismaCapturaQue": ["twitch-seq-midroll-anunciado/site-035.m3u8"],
+   "recuento": {"entradas":9,"segmentos":7,"prefetch":2,"anuncio":0,"contenido":9,"dudosas":0,"resuelto":{"anuncio":0,"contenido":9,"segmentosDeAnuncio":0,"prefetchDeAnuncio":0}},
+   "forma": "C×7 c×2",
+   "dudosas": [],
+   "pausas": [],
+   "pausasUnidas30s": 0,
+   "mapas": [],
+   "externo": [
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«site: directo, 2 PREFETCH de directo»","cumple":true}
+   ],
+   "notas": ["Es la misma lista capturada que twitch-seq-midroll-anunciado/site-035.m3u8 (saneada dos veces, con otros nombres y otro desplazamiento): no son dos casos distintos."],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0000.ts","seq":13552,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg0001.ts","seq":13553,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg0002.ts","seq":13554,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg0003.ts","seq":13555,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg0004.ts","seq":13556,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg0005.ts","seq":13557,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg0006.ts","seq":13558,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":7,"tipo":"prefetch","clave":"REDACTED-seg0007.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":8,"tipo":"prefetch","clave":"REDACTED-seg0008.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}}
+   ]
+  },
+  "site-01.m3u8": {
+   "tipo": "medios",
+   "huella": "ea82d2beb4972ea46bac0985145c8ab61442a7e1ddca80021bc05f3000c28192",
+   "fuente": "site",
+   "variante": "1080p60",
+   "varianteSegun": "captura cruda",
+   "contenedor": "ts",
+   "mediaSequence": 13552,
+   "mismaCapturaQue": ["twitch-seq-midroll-anunciado/site-036.m3u8"],
+   "recuento": {"entradas":10,"segmentos":7,"prefetch":3,"anuncio":0,"contenido":9,"dudosas":1,"resuelto":{"anuncio":1,"contenido":9,"segmentosDeAnuncio":0,"prefetchDeAnuncio":1}},
+   "forma": "C×7 c×2 a×1",
+   "dudosas": [9],
+   "pausas": [
+    {
+     "desde": 9,
+     "hasta": 9,
+     "segmentos": 0,
+     "prefetch": 1,
+     "inicio": null,
+     "fin": null,
+     "duracionS": 0,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": true,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"MIDROLL","posicion":0,"longitud":5,"inicio":"2026-10-04T22:00:34.309Z","fin":"2026-10-04T22:01:04.544Z","duracionS":30.235,"desde":9,"hasta":9,"segmentos":0,"prefetch":1}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":120","dice":"PREFETCH tras una cola de directo sin marcadores: directo (5822 y 617; 0 llegan como anuncio)","cumple":true},
+    {"cita":":122","dice":"PREFETCH tras cola de directo + DATERANGE twitch-stitched-ad + DISCONTINUITY: anuncio, 8 de 8","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«site: directo + anuncio anunciado; 2 PREFETCH de directo y 1 PREFETCH de anuncio»","cumple":true},
+    {"cita":":54","dice":"en 1 de 13 transiciones (la anunciada) una PREFETCH de la última lista limpia era del anuncio","cumple":true}
+   ],
+   "notas": ["Anuncio anunciado: la pausa está declarada (stitched-ad con START-DATE posterior al último segmento) y todavía no tiene ningún segmento; solo PREFETCH.","Es la misma lista capturada que twitch-seq-midroll-anunciado/site-036.m3u8 (saneada dos veces, con otros nombres y otro desplazamiento): no son dos casos distintos.","1 entrada dudosa: «recuento.resuelto», «forma» y «pausas» usan su «propuesta»."],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0000.ts","seq":13552,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg0001.ts","seq":13553,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg0002.ts","seq":13554,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg0003.ts","seq":13555,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg0004.ts","seq":13556,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg0005.ts","seq":13557,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg0006.ts","seq":13558,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":7,"tipo":"prefetch","clave":"REDACTED-seg0007.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":8,"tipo":"prefetch","clave":"REDACTED-seg0008.ts","seq":null,"etiqueta":"contenido","senales":{"tituloPrevio":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":9,"tipo":"prefetch","clave":"REDACTED-seg0009.ts","seq":null,"etiqueta":"dudosa","propuesta":"anuncio","caso":"prefetch-de-anuncio-anunciado","senales":{"tituloPrevio":"C","fuente":"A","intervalo":"A","serie":"A","crudo":"A"},"nota":"Entre el último segmento (live, [6]) y esta PREFETCH: stitched-ad + fuente=anuncio + cuartil + DISCONTINUITY. Hora estimada 22:00:34.309, dentro de [22:00:34.309, 22:01:04.544). En la serie llega como segmento de anuncio en site-02.m3u8[7]. En la captura cruda su ruta real se repite en instantes separados más de 30 s."}
+   ]
+  },
+  "site-02.m3u8": {
+   "tipo": "medios",
+   "huella": "327def91e8b3543fe68cc717cf08038f6117c5b1e41d03a5112b7541a68392ba",
+   "fuente": "site",
+   "variante": "1080p60",
+   "varianteSegun": "captura cruda",
+   "contenedor": "ts",
+   "mediaSequence": 13554,
+   "mismaCapturaQue": ["twitch-seq-midroll-anunciado/site-037.m3u8"],
+   "recuento": {"entradas":10,"segmentos":10,"prefetch":0,"anuncio":3,"contenido":7,"dudosas":0,"resuelto":{"anuncio":3,"contenido":7,"segmentosDeAnuncio":3,"prefetchDeAnuncio":0}},
+   "forma": "C×7 A×3",
+   "dudosas": [],
+   "pausas": [
+    {
+     "desde": 7,
+     "hasta": 9,
+     "segmentos": 3,
+     "prefetch": 0,
+     "inicio": "2026-10-04T22:00:34.309Z",
+     "fin": "2026-10-04T22:00:40.309Z",
+     "duracionS": 6,
+     "empiezaEnLaLista": true,
+     "acabaEnLaLista": false,
+     "anunciada": false,
+     "huecoPrevioS": null,
+     "grupo30s": 1,
+     "pods": [
+      {"tipo":"MIDROLL","posicion":0,"longitud":5,"inicio":"2026-10-04T22:00:34.309Z","fin":"2026-10-04T22:01:04.544Z","duracionS":30.235,"desde":7,"hasta":9,"segmentos":3,"prefetch":0}
+     ]
+    }
+   ],
+   "pausasUnidas30s": 1,
+   "mapas": [],
+   "externo": [
+    {"cita":":123","dice":"cola de anuncio sin LIVE-SEQUENCE final: nunca hay PREFETCH (311 listas)","cumple":true},
+    {"cita":"cabecera del fixture","dice":"«site: directo -> anuncio; la PREFETCH de anuncio ya es segmento Amazon»","cumple":true}
+   ],
+   "notas": ["Es la misma lista capturada que twitch-seq-midroll-anunciado/site-037.m3u8 (saneada dos veces, con otros nombres y otro desplazamiento): no son dos casos distintos."],
+   "entradas": [
+    {"i":0,"tipo":"segmento","clave":"REDACTED-seg0002.ts","seq":13554,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":1,"tipo":"segmento","clave":"REDACTED-seg0003.ts","seq":13555,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":2,"tipo":"segmento","clave":"REDACTED-seg0004.ts","seq":13556,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":3,"tipo":"segmento","clave":"REDACTED-seg0005.ts","seq":13557,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":4,"tipo":"segmento","clave":"REDACTED-seg0006.ts","seq":13558,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":5,"tipo":"segmento","clave":"REDACTED-seg0007.ts","seq":13559,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":6,"tipo":"segmento","clave":"REDACTED-seg0008.ts","seq":13560,"etiqueta":"contenido","senales":{"titulo":"C","fuente":"C","intervalo":"C","serie":"C","crudo":"C"}},
+    {"i":7,"tipo":"segmento","clave":"REDACTED-seg0009.ts","seq":13561,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":8,"tipo":"segmento","clave":"REDACTED-seg0010.ts","seq":13562,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}},
+    {"i":9,"tipo":"segmento","clave":"REDACTED-seg0011.ts","seq":13563,"etiqueta":"anuncio","senales":{"titulo":"A","fuente":"A","intervalo":"A","crudo":"A"}}
+   ]
+  }
+ }
+}

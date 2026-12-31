@@ -1,0 +1,9 @@
+#!/bin/sh
+# Hook pre-push: segunda barrera. Escanea el contenido y los mensajes de TODOS los
+# commits (y etiquetas) que se van a subir, también los que no pasaron por el
+# pre-commit (merge, rebase, cherry-pick, am, commit-tree…).
+command -v node >/dev/null 2>&1 || {
+  echo "pre-push: no se encontró Node.js; no se puede revisar lo que se sube." >&2
+  exit 1
+}
+exec node scripts/secret-scan.mjs --pre-push "$1"
